@@ -113,6 +113,20 @@ for (const [id, desc] of Object.entries(cfg.families)) {
   });
 }
 
+console.log("\nPaket @pdl-lex/design (Eintrag \"package\" in drift.json)\n");
+for (const tool of tools) {
+  const pj = cfg.tools[tool].package;
+  if (!pj) continue;
+  const f = join(REPOS, tool, pj);
+  if (!existsSync(f)) { problems.push(`${tool}/${pj} fehlt`); continue; }
+  const pkg = JSON.parse(readFileSync(f, "utf8"));
+  const spec = { ...pkg.dependencies, ...pkg.devDependencies }["@pdl-lex/design"];
+  const ver = spec ? (/v(\d+\.\d+\.\d+)/.exec(spec)?.[1] ?? spec) : null;
+  console.log(`  ${short(tool).padEnd(16)} ${ver ? "v" + ver : "– (noch Kopien)"}`);
+  if (spec && !/^https:\/\/github\.com\/pdl-lex\/pdl-lib-design\/archive\/refs\/tags\//.test(spec))
+    problems.push(`${tool}: @pdl-lex/design nicht über das Tag-Archiv eingebunden (${spec})`);
+}
+
 const used = cfg.exceptions.filter((e) => tools.includes(e.tool));
 if (used.length) {
   console.log("\nAusnahmen (⚑)\n");

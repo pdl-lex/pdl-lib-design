@@ -30,7 +30,8 @@
       "logo": "public/lexoterm_logo.svg",
       "favicon": "public/favicon.ico",
       "Header": "src/components/Header.tsx",
-      "CommandPalette": "src/components/CommandPalette.tsx"
+      "CommandPalette": "src/components/CommandPalette.tsx",
+      "package": "package.json"
     },
     "pdl-lt-dictconsistency": {
       "tokens": "frontend/src/styles/tokens.css",
@@ -50,20 +51,18 @@
       "agGrid": "frontend/src/design/agGrid.ts",
       "Header": "frontend/src/layout/Header.tsx",
       "StatusBar": "frontend/src/layout/StatusBar.tsx",
-      "CommandPalette": "frontend/src/layout/CommandPalette.tsx"
+      "CommandPalette": "frontend/src/layout/CommandPalette.tsx",
+      "package": "frontend/package.json"
     },
     "pdl-lt-dictgraph": {
-      "tokens": "frontend/src/styles/tokens.css",
-      "fonts": "frontend/src/design/fonts.css",
-      "icons": "frontend/src/design/icons.tsx",
       "logo": "frontend/public/lexoterm_logo.svg",
       "favicon": "frontend/public/favicon.ico",
-      "useIsMobile": "frontend/src/design/useIsMobile.ts",
       "widgets": "frontend/src/design/widgets.tsx",
       "ui": "frontend/src/design/ui.tsx",
       "Header": "frontend/src/layout/Header.tsx",
       "StatusBar": "frontend/src/layout/StatusBar.tsx",
-      "CommandPalette": "frontend/src/layout/CommandPalette.tsx"
+      "CommandPalette": "frontend/src/layout/CommandPalette.tsx",
+      "package": "frontend/package.json"
     },
     "pdl-lt-modelplayground": {
       "tokens": "frontend/src/styles/tokens.css",
@@ -79,7 +78,8 @@
       "ui-styles": "frontend/src/styles/ui.ts",
       "Header": "frontend/src/layout/AppHeader.tsx",
       "StatusBar": "frontend/src/layout/StatusBar.tsx",
-      "CommandPalette": "frontend/src/layout/CommandPalette.tsx"
+      "CommandPalette": "frontend/src/layout/CommandPalette.tsx",
+      "package": "frontend/package.json"
     },
     "pdl-lt-ocrpipeline": {
       "tokens": "frontend/src/styles/tokens.css",
@@ -90,7 +90,8 @@
       "agGrid": "frontend/src/styles/agGrid.ts",
       "Header": "frontend/src/layout/AppHeader.tsx",
       "StatusBar": "frontend/src/layout/StatusBar.tsx",
-      "CommandPalette": "frontend/src/layout/CommandPalette.tsx"
+      "CommandPalette": "frontend/src/layout/CommandPalette.tsx",
+      "package": "frontend/package.json"
     },
     "pdl-lt-sgpredict": {
       "tokens": "frontend/src/styles/tokens.css",
@@ -108,7 +109,8 @@
       "ui": "frontend/src/design/ui.tsx",
       "Header": "frontend/src/layout/Header.tsx",
       "StatusBar": "frontend/src/layout/StatusBar.tsx",
-      "CommandPalette": "frontend/src/layout/CommandPalette.tsx"
+      "CommandPalette": "frontend/src/layout/CommandPalette.tsx",
+      "package": "frontend/package.json"
     },
     "pdl-lt-stopword": {
       "tokens": "src/styles/tokens.css",
@@ -121,7 +123,8 @@
       "ui": "src/design/ui.tsx",
       "Header": "src/layout/Header.tsx",
       "StatusBar": "src/layout/StatusBar.tsx",
-      "CommandPalette": "src/layout/CommandPalette.tsx"
+      "CommandPalette": "src/layout/CommandPalette.tsx",
+      "package": "package.json"
     },
     "pdl-lt-vsv": {
       "tokens": "frontend/src/styles/tokens.css",
@@ -131,7 +134,8 @@
       "favicon": "frontend/public/favicon.ico",
       "Header": "frontend/src/ui/Header.tsx",
       "StatusBar": "frontend/src/ui/StatusBar.tsx",
-      "CommandPalette": "frontend/src/ui/CommandPalette.tsx"
+      "CommandPalette": "frontend/src/ui/CommandPalette.tsx",
+      "package": "frontend/package.json"
     }
   },
   "exceptions": [
@@ -142,11 +146,6 @@
     },
     {
       "tool": "pdl-lt-dictconsistency",
-      "file": "icons",
-      "reason": "Kopie vom Stand vor dem Paket; wird beim Umstellen durch den Import aus @pdl-lex/design ersetzt."
-    },
-    {
-      "tool": "pdl-lt-dictgraph",
       "file": "icons",
       "reason": "Kopie vom Stand vor dem Paket; wird beim Umstellen durch den Import aus @pdl-lex/design ersetzt."
     },

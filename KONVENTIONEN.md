@@ -158,7 +158,8 @@ Jedes Werkzeug hat eine Info-Seite mit demselben Aufbau:
 - **Sprache:** Die Oberflächen sind deutsch. Ob alle Werkzeuge zusätzlich Englisch anbieten
   (wie `pdl-lt-stopword` über `i18n.ts`), ist noch nicht entschieden.
 - **Gemeinsames Paket `@pdl-lex/design`** (seit v0.1.0): Die Tools binden es mit fester Version
-  direkt aus GitHub ein, ohne npm-Registry. Umfang: `tokens.css`, `fonts.css`, `Icon`/`ICONS`/`Logo`,
+  direkt aus GitHub ein, ohne npm-Registry, über das Tag-Archiv
+  (`https://github.com/pdl-lex/pdl-lib-design/archive/refs/tags/vX.Y.Z.tar.gz`, nicht `github:…`). Umfang: `tokens.css`, `fonts.css`, `Icon`/`ICONS`/`Logo`,
   `useIsMobile`, `kc()`/`IS_MAC`, Logo und Favicon unter `assets/`. Nutzung siehe [README](README.md).
   Abweichungen bleiben möglich: eine eigene `tokens.local.css` nach `tokens.css`, die einzelne
   Variablen überschreibt; Icons nur für ein Tool über `<Icon icon={…} />`. Header, StatusBar,

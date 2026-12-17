@@ -28,11 +28,15 @@ Noto-Schriften zur Laufzeit von CDNs (unpkg, Google Fonts) und sind nur zum Anse
 
 ## Paket `@pdl-lex/design`
 
-Die React-Tools binden das Repo als npm-Paket mit fester Version direkt aus GitHub ein:
+Die React-Tools binden das Repo als npm-Paket mit fester Version direkt aus GitHub ein, über das
+Archiv des Tags (keine npm-Registry, kein `git` im Docker-Image nötig, Prüfsumme im Lockfile):
 
 ```sh
-npm install github:pdl-lex/pdl-lib-design#v0.1.0
+npm install https://github.com/pdl-lex/pdl-lib-design/archive/refs/tags/v0.1.0.tar.gz
 ```
+
+Nicht `github:pdl-lex/pdl-lib-design#…`: Das schreibt `git+ssh://` ins Lockfile, und `npm ci` braucht
+dann `git` und einen SSH-Schlüssel, die es in `node:24-slim` (Dokploy-Build) nicht gibt.
 
 ```tsx
 // main.tsx
@@ -52,7 +56,7 @@ Voraussetzung: React ≥ 18 und Vite.
 
 **Neue Version:** Quelle in `src/` oder `css/tokens.css` ändern, `npm run build` (erzeugt `dist/` und
 `css/fonts.css`, beides wird eingecheckt), Version in `package.json` erhöhen, committen, Tag `vX.Y.Z`
-setzen und pushen. In den Tools die Version in `package.json` anheben.
+setzen und pushen. In den Tools: `npm install https://github.com/pdl-lex/pdl-lib-design/archive/refs/tags/vX.Y.Z.tar.gz`.
 **Abweichungen prüfen:** `npm run check` (siehe [KONVENTIONEN.md](KONVENTIONEN.md) §11).
 
 ## Lizenz
