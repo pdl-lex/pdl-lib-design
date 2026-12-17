@@ -4,7 +4,10 @@
 // Alle Farben kommen aus --lt-*. Fest verdrahtete Hexwerte sind hier ein Fehler,
 // sonst bricht der dunkle Modus. Wer einen Baustein anders braucht, baut im Tool
 // einen eigenen; die Stil-Objekte `cardStyle` und `inputStyle` helfen dabei.
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type Ref } from 'react'
+import {
+  useEffect, useRef, useState,
+  type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode, type Ref,
+} from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { Icon, type IconName } from './icons.js'
 import { Kbd } from './widgets.js'
@@ -113,14 +116,30 @@ export function SectionFold({
 
 const buttonBase: CSSProperties = {
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
+  font: 'inherit', lineHeight: 1,
   height: 32, padding: '0 12px', borderRadius: 'var(--lt-r-md)',
   fontSize: 12.5, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
 }
 
+const buttonSmall: CSSProperties = {
+  height: 26, padding: '0 8px', gap: 5, fontSize: 12, borderRadius: 'var(--lt-r-sm)',
+}
+
+function ButtonIcon({ icon, size }: { icon: IconName | LucideIcon; size: number }) {
+  return typeof icon === 'string' ? <Icon name={icon} size={size} /> : <Icon icon={icon} size={size} />
+}
+
 export interface ButtonProps {
   children?: ReactNode
-  icon?: IconName
-  onClick?: () => void
+  /** Handoff-Name oder lucide-Icon. */
+  icon?: IconName | LucideIcon
+  /**
+   * `md` (32 px) für Hauptaktionen und Formulare, `sm` (26 px) für kleine Aktionen im
+   * Fließtext, in Karten- und Tabellenzeilen („als Basis“, „übernehmen“, „alle“).
+   */
+  size?: 'md' | 'sm'
+  /** Bekommt das Ereignis, z. B. für `stopPropagation` in einer klickbaren Karte. */
+  onClick?: (e: MouseEvent<HTMLButtonElement>) => void
   disabled?: boolean
   /** Volle Breite. */
   full?: boolean
@@ -133,12 +152,13 @@ export interface ButtonProps {
   style?: CSSProperties
 }
 
-export function PrimaryButton({ children, icon, onClick, disabled, full, kbd, title, type = 'button', style }: ButtonProps) {
+export function PrimaryButton({ children, icon, onClick, disabled, full, kbd, title, type = 'button', size = 'md', style }: ButtonProps) {
   return (
     <button
       type={type} onClick={onClick} disabled={disabled} title={title}
       style={{
         ...buttonBase,
+        ...(size === 'sm' ? buttonSmall : {}),
         background: disabled ? 'var(--lt-fg-4)' : 'var(--lt-primary)',
         color: 'var(--lt-on-primary)',
         border: `1px solid ${disabled ? 'var(--lt-fg-4)' : 'var(--lt-primary)'}`,
@@ -147,21 +167,23 @@ export function PrimaryButton({ children, icon, onClick, disabled, full, kbd, ti
         ...style,
       }}
     >
-      {icon && <Icon name={icon} size={13} />}
+      {icon && <ButtonIcon icon={icon} size={size === 'sm' ? 12 : 13} />}
       {children}
       {kbd && <span style={{ opacity: 0.75, marginLeft: 2 }}><Kbd>{kbd}</Kbd></span>}
     </button>
   )
 }
 
-export function GhostButton({ children, icon, onClick, disabled, full, active, title, type = 'button', style }: ButtonProps) {
+/** Nebenaktion: weiß mit Rand. Klein (`size="sm"`) für Aktionen im Text oder in Zeilen. */
+export function GhostButton({ children, icon, onClick, disabled, full, active, title, type = 'button', size = 'md', style }: ButtonProps) {
   return (
     <button
       type={type} onClick={onClick} disabled={disabled} title={title}
       style={{
         ...buttonBase,
+        ...(size === 'sm' ? buttonSmall : {}),
         fontWeight: 500,
-        background: active ? 'var(--lt-primary-soft)' : 'var(--lt-bg-1)',
+        background: active ? 'var(--lt-primary-soft)' : 'var(--lt-bg-0)',
         color: disabled ? 'var(--lt-fg-4)' : active ? 'var(--lt-primary)' : 'var(--lt-fg-1)',
         border: `1px solid ${active ? 'var(--lt-primary-line)' : 'var(--lt-line-1)'}`,
         cursor: disabled ? 'default' : 'pointer',
@@ -169,7 +191,7 @@ export function GhostButton({ children, icon, onClick, disabled, full, active, t
         ...style,
       }}
     >
-      {icon && <Icon name={icon} size={13} />}
+      {icon && <ButtonIcon icon={icon} size={size === 'sm' ? 12 : 13} />}
       {children}
     </button>
   )
@@ -279,22 +301,46 @@ export function TextArea({
   )
 }
 
-/** Zahlenfeld; Werte außerhalb von min/max werden begrenzt. */
-export function NumberInput({
-  value, onChange, min, max, step = 1, style,
-}: {
-  value: number; onChange: (v: number) => void; min?: number; max?: number; step?: number
+type NumberInputBase = {
+  min?: number; max?: number; step?: number; placeholder?: string
+  /** Monospace, z. B. für Seitenzahlen und Messwerte. */
+  mono?: boolean
   style?: CSSProperties
-}) {
+}
+
+/**
+ * Zahlenfeld. Standard: immer eine Zahl, Werte außerhalb von min/max werden sofort begrenzt.
+ * Mit `nullable` darf das Feld leer sein (`null`, z. B. „auto“ im Platzhalter); begrenzt wird
+ * dann erst beim Verlassen, damit sich Werte wie „0,5“ eintippen lassen.
+ */
+export function NumberInput(
+  props: NumberInputBase & (
+    | { nullable?: false; value: number; onChange: (v: number) => void }
+    | { nullable: true; value: number | null; onChange: (v: number | null) => void }
+  ),
+) {
+  const { min, max, step = 1, placeholder, mono = false, style } = props
+  const clamp = (n: number) => Math.min(max ?? Infinity, Math.max(min ?? -Infinity, n))
   return (
     <input
-      type="number" value={value} min={min} max={max} step={step}
+      type="number" value={props.value ?? ''} min={min} max={max} step={step} placeholder={placeholder}
       onChange={(e) => {
+        if (props.nullable) {
+          if (e.target.value === '') { props.onChange(null); return }
+          const next = Number(e.target.value)
+          if (!Number.isNaN(next)) props.onChange(next)
+          return
+        }
         const next = Number(e.target.value)
         if (Number.isNaN(next)) return
-        onChange(Math.min(max ?? Infinity, Math.max(min ?? -Infinity, next)))
+        props.onChange(clamp(next))
       }}
-      style={{ ...inputStyle, ...style }}
+      onBlur={() => {
+        if (props.nullable && props.value != null && clamp(props.value) !== props.value) {
+          props.onChange(clamp(props.value))
+        }
+      }}
+      style={{ ...inputStyle, ...(mono ? { fontFamily: 'var(--lt-font-mono)' } : {}), ...style }}
     />
   )
 }
@@ -317,13 +363,16 @@ export function Select<T extends string>({
   )
 }
 
-/** Schalter 26×14 mit 12er-Knopf, wie im Handoff beschrieben. */
+/** Schalter 26×14 mit 12er-Knopf, wie im Handoff beschrieben; `hint` steht grau darunter. */
 export function Toggle({
-  checked, onChange, label, disabled = false,
-}: { checked: boolean; onChange: (value: boolean) => void; label: string; disabled?: boolean }) {
+  checked, onChange, label, hint, disabled = false,
+}: {
+  checked: boolean; onChange: (value: boolean) => void; label: string; hint?: ReactNode
+  disabled?: boolean
+}) {
   return (
     <label style={{
-      display: 'flex', alignItems: 'center', gap: 9,
+      display: 'flex', alignItems: hint ? 'flex-start' : 'center', gap: 9,
       cursor: disabled ? 'default' : 'pointer', opacity: disabled ? 0.5 : 1,
     }}>
       <button
@@ -334,7 +383,7 @@ export function Toggle({
           border: `1px solid ${checked ? 'var(--lt-primary)' : 'var(--lt-line-3)'}`,
           background: checked ? 'var(--lt-primary)' : 'var(--lt-bg-2)',
           cursor: disabled ? 'default' : 'pointer', position: 'relative',
-          transition: 'background .12s ease',
+          transition: 'background .12s ease', marginTop: hint ? 2 : 0,
         }}
       >
         <span style={{
@@ -343,7 +392,14 @@ export function Toggle({
           boxShadow: 'var(--lt-shadow-1)', transition: 'left .12s ease',
         }} />
       </button>
-      <span style={{ fontSize: 12.5, flex: 1 }}>{label}</span>
+      <span style={{ fontSize: 12.5, flex: 1 }}>
+        {label}
+        {hint && (
+          <span style={{ display: 'block', fontSize: 11, color: 'var(--lt-fg-3)', marginTop: 2, lineHeight: 1.4 }}>
+            {hint}
+          </span>
+        )}
+      </span>
     </label>
   )
 }

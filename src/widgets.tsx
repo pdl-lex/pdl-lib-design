@@ -110,10 +110,13 @@ export function Diff({ a, b }: { a: string; b: string }) {
   return <span style={{ fontFamily: 'var(--lt-font-mono)' }}>{out}</span>
 }
 
-export type SegmentedOption<T extends string> = T | { value: T; label: ReactNode }
+export type SegmentedOption<T extends string | number> = T | { value: T; label: ReactNode; title?: string }
 
-/** Umschalter mit wenigen Optionen. Optionen als Zeichenketten oder als `{ value, label }`. */
-export function Segmented<T extends string>({
+/**
+ * Umschalter mit wenigen Optionen. Optionen als Werte (Zeichenkette oder Zahl) oder als
+ * `{ value, label, title }`; `title` erscheint als Tooltip.
+ */
+export function Segmented<T extends string | number>({
   options, value, onChange, full = false,
 }: {
   options: readonly SegmentedOption<T>[]
@@ -129,12 +132,13 @@ export function Segmented<T extends string>({
       borderRadius: 'var(--lt-r-sm)',
     }}>
       {options.map((option) => {
-        const v = typeof option === 'string' ? option : option.value
-        const label = typeof option === 'string' ? option : option.label
+        const v = typeof option === 'object' ? option.value : option
+        const label = typeof option === 'object' ? option.label : option
+        const title = typeof option === 'object' ? option.title : undefined
         const active = v === value
         return (
           <button
-            key={v} type="button" role="radio" aria-checked={active}
+            key={String(v)} type="button" role="radio" aria-checked={active} title={title}
             onClick={onChange ? () => onChange(v) : undefined}
             style={{
               appearance: 'none', border: 'none', cursor: onChange ? 'pointer' : 'default',

@@ -31,12 +31,16 @@ export declare function Diff({ a, b }: {
     a: string;
     b: string;
 }): import("react").JSX.Element;
-export type SegmentedOption<T extends string> = T | {
+export type SegmentedOption<T extends string | number> = T | {
     value: T;
     label: ReactNode;
+    title?: string;
 };
-/** Umschalter mit wenigen Optionen. Optionen als Zeichenketten oder als `{ value, label }`. */
-export declare function Segmented<T extends string>({ options, value, onChange, full, }: {
+/**
+ * Umschalter mit wenigen Optionen. Optionen als Werte (Zeichenkette oder Zahl) oder als
+ * `{ value, label, title }`; `title` erscheint als Tooltip.
+ */
+export declare function Segmented<T extends string | number>({ options, value, onChange, full, }: {
     options: readonly SegmentedOption<T>[];
     value: T;
     onChange?: (value: T) => void;

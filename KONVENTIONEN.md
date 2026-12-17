@@ -196,3 +196,20 @@ Gilt für die Werkzeuge mit Workbench-Layout (Header, Rail, Parameter-Spalte, Er
   Anordnung. Beim ersten Besuch ist beides angepinnt.
 - In der Befehlspalette (§6) gibt es dafür je einen Eintrag („Navigation anpinnen/lösen“,
   „Parameter anpinnen/lösen“).
+
+## 14 · Schaltflächen und Verweise
+
+- **Was eine Aktion auslöst, ist eine Schaltfläche:** mit Rand und Hintergrund. Auch kleine
+  Aktionen im Fließtext oder in einer Zeile („als Basis“, „übernehmen“, „alle“, „zurücksetzen“,
+  „Standard übernehmen“), nie als farbiger Text ohne Rahmen.
+- **Ein Verweis führt woandershin** (andere Seite, anderer Datensatz, externe Adresse). Nur er
+  sieht aus wie Text in Verweisfarbe.
+- **Zwei Arten von Schaltflächen** (`@pdl-lex/design`):
+  - `PrimaryButton`: grün gefüllt, für die **Hauptaktion** einer Fläche (Starten, Prüfen,
+    Speichern). Je Fläche möglichst nur eine.
+  - `GhostButton`: weiß mit Rand, für **Nebenaktionen**. Im Text, in Karten- und Tabellenzeilen
+    klein (`size="sm"`, 26 px). Text in normaler Schriftfarbe, nicht in Verweisfarbe.
+- **Ausnahmen:** Icon-Knöpfe in Leisten (Rail, Kopfzeile, Werkzeugleisten über einer Fläche) sind
+  `IconButton` ohne Rand; ihre Beschriftung steht im `title`. Kopfzeilen aufklappbarer Abschnitte
+  (Chevron + Titel) bleiben ohne Rand. Ein Download über `<a href download>` ist eine Aktion und
+  sieht deshalb aus wie ein `GhostButton`.

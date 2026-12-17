@@ -1,4 +1,4 @@
-import { type CSSProperties, type KeyboardEvent, type ReactNode, type Ref } from 'react';
+import { type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode, type Ref } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { type IconName } from './icons.js';
 export declare const cardStyle: CSSProperties;
@@ -33,8 +33,15 @@ export declare function SectionFold({ title, badge, icon, defaultOpen, open: ope
 }): import("react").JSX.Element;
 export interface ButtonProps {
     children?: ReactNode;
-    icon?: IconName;
-    onClick?: () => void;
+    /** Handoff-Name oder lucide-Icon. */
+    icon?: IconName | LucideIcon;
+    /**
+     * `md` (32 px) für Hauptaktionen und Formulare, `sm` (26 px) für kleine Aktionen im
+     * Fließtext, in Karten- und Tabellenzeilen („als Basis“, „übernehmen“, „alle“).
+     */
+    size?: 'md' | 'sm';
+    /** Bekommt das Ereignis, z. B. für `stopPropagation` in einer klickbaren Karte. */
+    onClick?: (e: MouseEvent<HTMLButtonElement>) => void;
     disabled?: boolean;
     /** Volle Breite. */
     full?: boolean;
@@ -46,8 +53,9 @@ export interface ButtonProps {
     type?: 'button' | 'submit';
     style?: CSSProperties;
 }
-export declare function PrimaryButton({ children, icon, onClick, disabled, full, kbd, title, type, style }: ButtonProps): import("react").JSX.Element;
-export declare function GhostButton({ children, icon, onClick, disabled, full, active, title, type, style }: ButtonProps): import("react").JSX.Element;
+export declare function PrimaryButton({ children, icon, onClick, disabled, full, kbd, title, type, size, style }: ButtonProps): import("react").JSX.Element;
+/** Nebenaktion: weiß mit Rand. Klein (`size="sm"`) für Aktionen im Text oder in Zeilen. */
+export declare function GhostButton({ children, icon, onClick, disabled, full, active, title, type, size, style }: ButtonProps): import("react").JSX.Element;
 /**
  * Quadratische Schaltfläche nur mit Icon; `title` dient zugleich als aria-label.
  * Icon per Handoff-Name (`name`) oder direkt als lucide-Icon (`icon`).
@@ -96,15 +104,29 @@ export declare function TextArea({ value, onChange, placeholder, minRows, autosi
     mono?: boolean;
     style?: CSSProperties;
 }): import("react").JSX.Element;
-/** Zahlenfeld; Werte außerhalb von min/max werden begrenzt. */
-export declare function NumberInput({ value, onChange, min, max, step, style, }: {
-    value: number;
-    onChange: (v: number) => void;
+type NumberInputBase = {
     min?: number;
     max?: number;
     step?: number;
+    placeholder?: string;
+    /** Monospace, z. B. für Seitenzahlen und Messwerte. */
+    mono?: boolean;
     style?: CSSProperties;
-}): import("react").JSX.Element;
+};
+/**
+ * Zahlenfeld. Standard: immer eine Zahl, Werte außerhalb von min/max werden sofort begrenzt.
+ * Mit `nullable` darf das Feld leer sein (`null`, z. B. „auto“ im Platzhalter); begrenzt wird
+ * dann erst beim Verlassen, damit sich Werte wie „0,5“ eintippen lassen.
+ */
+export declare function NumberInput(props: NumberInputBase & ({
+    nullable?: false;
+    value: number;
+    onChange: (v: number) => void;
+} | {
+    nullable: true;
+    value: number | null;
+    onChange: (v: number | null) => void;
+})): import("react").JSX.Element;
 export declare function Select<T extends string>({ value, onChange, options, style, }: {
     value: T;
     onChange: (value: T) => void;
@@ -114,11 +136,12 @@ export declare function Select<T extends string>({ value, onChange, options, sty
     }[];
     style?: CSSProperties;
 }): import("react").JSX.Element;
-/** Schalter 26×14 mit 12er-Knopf, wie im Handoff beschrieben. */
-export declare function Toggle({ checked, onChange, label, disabled, }: {
+/** Schalter 26×14 mit 12er-Knopf, wie im Handoff beschrieben; `hint` steht grau darunter. */
+export declare function Toggle({ checked, onChange, label, hint, disabled, }: {
     checked: boolean;
     onChange: (value: boolean) => void;
     label: string;
+    hint?: ReactNode;
     disabled?: boolean;
 }): import("react").JSX.Element;
 /**
@@ -201,3 +224,4 @@ export declare function FilePicker({ label, icon, accept, multiple, directory, d
     /** Als PrimaryButton statt GhostButton. */
     primary?: boolean;
 }): import("react").JSX.Element;
+export {};

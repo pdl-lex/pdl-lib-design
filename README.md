@@ -58,6 +58,12 @@ import { Icon, Logo, useIsMobile, kc } from '@pdl-lex/design'
   `cardStyle` und `inputStyle`
 - `overlay.tsx` (seit v0.4.0, für adlorg ohne Mantine): `Tooltip`, `Menu` mit `MenuItem`,
   `MenuLabel`, `MenuDivider`, `Drawer`
+- seit v0.5.0 (für ocrpipeline ohne eigene `Controls.tsx`): Buttons mit `size="sm"` und
+  Lucide-Icon, `GhostButton` weiß statt grau, `NumberInput nullable` (leer = `null`),
+  `Toggle hint`, `Segmented` mit Zahlenwerten und `title` je Option
+
+Schaltflächen und Verweise: was eine Aktion auslöst, ist ein Button mit Rand und Hintergrund,
+blaue Textlinks nur für Navigation — siehe [KONVENTIONEN.md](KONVENTIONEN.md) §14.
 
 Alle Farben über `--lt-*`. Wer einen Baustein anders braucht, baut im Tool einen eigenen.
 Werkzeugspezifisches bleibt im Tool (z. B. die AG-Grid-Tabelle von sgpredict).

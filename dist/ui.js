@@ -5,7 +5,7 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
 // Alle Farben kommen aus --lt-*. Fest verdrahtete Hexwerte sind hier ein Fehler,
 // sonst bricht der dunkle Modus. Wer einen Baustein anders braucht, baut im Tool
 // einen eigenen; die Stil-Objekte `cardStyle` und `inputStyle` helfen dabei.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, } from 'react';
 import { Icon } from './icons.js';
 import { Kbd } from './widgets.js';
 // ── Stil-Objekte ────────────────────────────────────────────────────────────
@@ -58,31 +58,41 @@ export function SectionFold({ title, badge, icon, defaultOpen = true, open: open
 // ── Schaltflächen ───────────────────────────────────────────────────────────
 const buttonBase = {
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 7,
+    font: 'inherit', lineHeight: 1,
     height: 32, padding: '0 12px', borderRadius: 'var(--lt-r-md)',
     fontSize: 12.5, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
 };
-export function PrimaryButton({ children, icon, onClick, disabled, full, kbd, title, type = 'button', style }) {
+const buttonSmall = {
+    height: 26, padding: '0 8px', gap: 5, fontSize: 12, borderRadius: 'var(--lt-r-sm)',
+};
+function ButtonIcon({ icon, size }) {
+    return typeof icon === 'string' ? _jsx(Icon, { name: icon, size: size }) : _jsx(Icon, { icon: icon, size: size });
+}
+export function PrimaryButton({ children, icon, onClick, disabled, full, kbd, title, type = 'button', size = 'md', style }) {
     return (_jsxs("button", { type: type, onClick: onClick, disabled: disabled, title: title, style: {
             ...buttonBase,
+            ...(size === 'sm' ? buttonSmall : {}),
             background: disabled ? 'var(--lt-fg-4)' : 'var(--lt-primary)',
             color: 'var(--lt-on-primary)',
             border: `1px solid ${disabled ? 'var(--lt-fg-4)' : 'var(--lt-primary)'}`,
             cursor: disabled ? 'default' : 'pointer',
             width: full ? '100%' : undefined,
             ...style,
-        }, children: [icon && _jsx(Icon, { name: icon, size: 13 }), children, kbd && _jsx("span", { style: { opacity: 0.75, marginLeft: 2 }, children: _jsx(Kbd, { children: kbd }) })] }));
+        }, children: [icon && _jsx(ButtonIcon, { icon: icon, size: size === 'sm' ? 12 : 13 }), children, kbd && _jsx("span", { style: { opacity: 0.75, marginLeft: 2 }, children: _jsx(Kbd, { children: kbd }) })] }));
 }
-export function GhostButton({ children, icon, onClick, disabled, full, active, title, type = 'button', style }) {
+/** Nebenaktion: weiß mit Rand. Klein (`size="sm"`) für Aktionen im Text oder in Zeilen. */
+export function GhostButton({ children, icon, onClick, disabled, full, active, title, type = 'button', size = 'md', style }) {
     return (_jsxs("button", { type: type, onClick: onClick, disabled: disabled, title: title, style: {
             ...buttonBase,
+            ...(size === 'sm' ? buttonSmall : {}),
             fontWeight: 500,
-            background: active ? 'var(--lt-primary-soft)' : 'var(--lt-bg-1)',
+            background: active ? 'var(--lt-primary-soft)' : 'var(--lt-bg-0)',
             color: disabled ? 'var(--lt-fg-4)' : active ? 'var(--lt-primary)' : 'var(--lt-fg-1)',
             border: `1px solid ${active ? 'var(--lt-primary-line)' : 'var(--lt-line-1)'}`,
             cursor: disabled ? 'default' : 'pointer',
             width: full ? '100%' : undefined,
             ...style,
-        }, children: [icon && _jsx(Icon, { name: icon, size: 13 }), children] }));
+        }, children: [icon && _jsx(ButtonIcon, { icon: icon, size: size === 'sm' ? 12 : 13 }), children] }));
 }
 /**
  * Quadratische Schaltfläche nur mit Icon; `title` dient zugleich als aria-label.
@@ -137,34 +147,54 @@ export function TextArea({ value, onChange, placeholder, minRows = 3, autosize =
             ...(mono ? { fontFamily: 'var(--lt-font-mono)' } : {}), ...style,
         } }));
 }
-/** Zahlenfeld; Werte außerhalb von min/max werden begrenzt. */
-export function NumberInput({ value, onChange, min, max, step = 1, style, }) {
-    return (_jsx("input", { type: "number", value: value, min: min, max: max, step: step, onChange: (e) => {
+/**
+ * Zahlenfeld. Standard: immer eine Zahl, Werte außerhalb von min/max werden sofort begrenzt.
+ * Mit `nullable` darf das Feld leer sein (`null`, z. B. „auto“ im Platzhalter); begrenzt wird
+ * dann erst beim Verlassen, damit sich Werte wie „0,5“ eintippen lassen.
+ */
+export function NumberInput(props) {
+    const { min, max, step = 1, placeholder, mono = false, style } = props;
+    const clamp = (n) => Math.min(max ?? Infinity, Math.max(min ?? -Infinity, n));
+    return (_jsx("input", { type: "number", value: props.value ?? '', min: min, max: max, step: step, placeholder: placeholder, onChange: (e) => {
+            if (props.nullable) {
+                if (e.target.value === '') {
+                    props.onChange(null);
+                    return;
+                }
+                const next = Number(e.target.value);
+                if (!Number.isNaN(next))
+                    props.onChange(next);
+                return;
+            }
             const next = Number(e.target.value);
             if (Number.isNaN(next))
                 return;
-            onChange(Math.min(max ?? Infinity, Math.max(min ?? -Infinity, next)));
-        }, style: { ...inputStyle, ...style } }));
+            props.onChange(clamp(next));
+        }, onBlur: () => {
+            if (props.nullable && props.value != null && clamp(props.value) !== props.value) {
+                props.onChange(clamp(props.value));
+            }
+        }, style: { ...inputStyle, ...(mono ? { fontFamily: 'var(--lt-font-mono)' } : {}), ...style } }));
 }
 export function Select({ value, onChange, options, style, }) {
     return (_jsx("select", { value: value, onChange: (e) => onChange(e.target.value), style: { ...inputStyle, ...style }, children: options.map((option) => (_jsx("option", { value: option.value, children: option.label }, option.value))) }));
 }
-/** Schalter 26×14 mit 12er-Knopf, wie im Handoff beschrieben. */
-export function Toggle({ checked, onChange, label, disabled = false, }) {
+/** Schalter 26×14 mit 12er-Knopf, wie im Handoff beschrieben; `hint` steht grau darunter. */
+export function Toggle({ checked, onChange, label, hint, disabled = false, }) {
     return (_jsxs("label", { style: {
-            display: 'flex', alignItems: 'center', gap: 9,
+            display: 'flex', alignItems: hint ? 'flex-start' : 'center', gap: 9,
             cursor: disabled ? 'default' : 'pointer', opacity: disabled ? 0.5 : 1,
         }, children: [_jsx("button", { type: "button", role: "switch", "aria-checked": checked, "aria-label": label, disabled: disabled, onClick: () => !disabled && onChange(!checked), style: {
                     width: 26, height: 14, flexShrink: 0, padding: 0, borderRadius: 7,
                     border: `1px solid ${checked ? 'var(--lt-primary)' : 'var(--lt-line-3)'}`,
                     background: checked ? 'var(--lt-primary)' : 'var(--lt-bg-2)',
                     cursor: disabled ? 'default' : 'pointer', position: 'relative',
-                    transition: 'background .12s ease',
+                    transition: 'background .12s ease', marginTop: hint ? 2 : 0,
                 }, children: _jsx("span", { style: {
                         position: 'absolute', top: 0, left: checked ? 12 : 0, width: 12, height: 12,
                         borderRadius: '50%', background: checked ? 'var(--lt-on-primary)' : 'var(--lt-bg-0)',
                         boxShadow: 'var(--lt-shadow-1)', transition: 'left .12s ease',
-                    } }) }), _jsx("span", { style: { fontSize: 12.5, flex: 1 }, children: label })] }));
+                    } }) }), _jsxs("span", { style: { fontSize: 12.5, flex: 1 }, children: [label, hint && (_jsx("span", { style: { display: 'block', fontSize: 11, color: 'var(--lt-fg-3)', marginTop: 2, lineHeight: 1.4 }, children: hint }))] })] }));
 }
 /**
  * Kontrollkästchen, optional mit Farbfeld (`swatch`) und Anzahl rechts. Bei mehrzeiligen

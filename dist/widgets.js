@@ -51,17 +51,21 @@ export function Diff({ a, b }) {
     }
     return _jsx("span", { style: { fontFamily: 'var(--lt-font-mono)' }, children: out });
 }
-/** Umschalter mit wenigen Optionen. Optionen als Zeichenketten oder als `{ value, label }`. */
+/**
+ * Umschalter mit wenigen Optionen. Optionen als Werte (Zeichenkette oder Zahl) oder als
+ * `{ value, label, title }`; `title` erscheint als Tooltip.
+ */
 export function Segmented({ options, value, onChange, full = false, }) {
     return (_jsx("div", { role: "radiogroup", style: {
             display: full ? 'flex' : 'inline-flex', padding: 2, gap: 2,
             background: 'var(--lt-bg-2)', border: '1px solid var(--lt-line-1)',
             borderRadius: 'var(--lt-r-sm)',
         }, children: options.map((option) => {
-            const v = typeof option === 'string' ? option : option.value;
-            const label = typeof option === 'string' ? option : option.label;
+            const v = typeof option === 'object' ? option.value : option;
+            const label = typeof option === 'object' ? option.label : option;
+            const title = typeof option === 'object' ? option.title : undefined;
             const active = v === value;
-            return (_jsx("button", { type: "button", role: "radio", "aria-checked": active, onClick: onChange ? () => onChange(v) : undefined, style: {
+            return (_jsx("button", { type: "button", role: "radio", "aria-checked": active, title: title, onClick: onChange ? () => onChange(v) : undefined, style: {
                     appearance: 'none', border: 'none', cursor: onChange ? 'pointer' : 'default',
                     font: 'inherit', fontSize: 12, fontWeight: active ? 600 : 500, padding: '3px 12px',
                     borderRadius: 'calc(var(--lt-r-sm) - 2px)', flex: full ? 1 : undefined,
@@ -69,7 +73,7 @@ export function Segmented({ options, value, onChange, full = false, }) {
                     color: active ? 'var(--lt-fg-1)' : 'var(--lt-fg-3)',
                     boxShadow: active ? 'var(--lt-shadow-1)' : 'none',
                     whiteSpace: 'nowrap',
-                }, children: label }, v));
+                }, children: label }, String(v)));
         }) }));
 }
 const kbdStyle = {
