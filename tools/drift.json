@@ -25,8 +25,6 @@
       ]
     },
     "pdl-lt-adlorg": {
-      "tokens": "src/styles/tokens.css",
-      "fonts": "src/styles/fonts.css",
       "logo": "public/lexoterm_logo.svg",
       "favicon": "public/favicon.ico",
       "Header": "src/components/Header.tsx",
@@ -34,9 +32,6 @@
       "package": "package.json"
     },
     "pdl-lt-dictconsistency": {
-      "tokens": "frontend/src/styles/tokens.css",
-      "fonts": "frontend/src/design/fonts.css",
-      "icons": "frontend/src/design/icons.tsx",
       "logo": [
         "frontend/public/lexoterm_logo.svg",
         "assets/lexoterm_logo.svg",
@@ -46,7 +41,6 @@
         "frontend/public/favicon.ico",
         "assets/favicon.ico"
       ],
-      "useIsMobile": "frontend/src/design/useIsMobile.ts",
       "widgets": "frontend/src/design/widgets.tsx",
       "agGrid": "frontend/src/design/agGrid.ts",
       "Header": "frontend/src/layout/Header.tsx",
@@ -65,8 +59,6 @@
       "package": "frontend/package.json"
     },
     "pdl-lt-modelplayground": {
-      "tokens": "frontend/src/styles/tokens.css",
-      "fonts": "frontend/src/styles/fonts.css",
       "logo": [
         "frontend/public/lexoterm_logo.svg",
         "assets/lexoterm_logo.svg"
@@ -82,8 +74,6 @@
       "package": "frontend/package.json"
     },
     "pdl-lt-ocrpipeline": {
-      "tokens": "frontend/src/styles/tokens.css",
-      "fonts": "frontend/src/styles/fonts.css",
       "logo": "frontend/public/lexoterm_logo.svg",
       "favicon": "frontend/public/favicon.ico",
       "ui-styles": "frontend/src/styles/ui.ts",
@@ -94,9 +84,6 @@
       "package": "frontend/package.json"
     },
     "pdl-lt-sgpredict": {
-      "tokens": "frontend/src/styles/tokens.css",
-      "fonts": "frontend/src/design/fonts.css",
-      "icons": "frontend/src/design/icons.tsx",
       "logo": [
         "frontend/public/lexoterm_logo.svg",
         "assets/lexoterm_logo.svg"
@@ -113,12 +100,8 @@
       "package": "frontend/package.json"
     },
     "pdl-lt-stopword": {
-      "tokens": "src/styles/tokens.css",
-      "fonts": "src/design/fonts.css",
-      "icons": "src/design/icons.tsx",
       "logo": "public/lexoterm_logo.svg",
       "favicon": "public/favicon.ico",
-      "useIsMobile": "src/design/useIsMobile.ts",
       "widgets": "src/design/widgets.tsx",
       "ui": "src/design/ui.tsx",
       "Header": "src/layout/Header.tsx",
@@ -127,9 +110,6 @@
       "package": "package.json"
     },
     "pdl-lt-vsv": {
-      "tokens": "frontend/src/styles/tokens.css",
-      "fonts": "frontend/src/design/fonts.css",
-      "icons": "frontend/src/design/icons.tsx",
       "logo": "frontend/public/lexoterm_logo.svg",
       "favicon": "frontend/public/favicon.ico",
       "Header": "frontend/src/ui/Header.tsx",
@@ -138,31 +118,5 @@
       "package": "frontend/package.json"
     }
   },
-  "exceptions": [
-    {
-      "tool": "pdl-lt-adlorg",
-      "file": "fonts",
-      "reason": "Mantine-App mit eigener fonts.css, bewusst ohne Serif und Kursiv."
-    },
-    {
-      "tool": "pdl-lt-dictconsistency",
-      "file": "icons",
-      "reason": "Kopie vom Stand vor dem Paket; wird beim Umstellen durch den Import aus @pdl-lex/design ersetzt."
-    },
-    {
-      "tool": "pdl-lt-sgpredict",
-      "file": "icons",
-      "reason": "Kopie vom Stand vor dem Paket; wird beim Umstellen durch den Import aus @pdl-lex/design ersetzt."
-    },
-    {
-      "tool": "pdl-lt-stopword",
-      "file": "icons",
-      "reason": "Kopie vom Stand vor dem Paket; wird beim Umstellen durch den Import aus @pdl-lex/design ersetzt."
-    },
-    {
-      "tool": "pdl-lt-vsv",
-      "file": "icons",
-      "reason": "Kopie vom Stand vor dem Paket; wird beim Umstellen durch den Import aus @pdl-lex/design ersetzt."
-    }
-  ]
+  "exceptions": []
 }
