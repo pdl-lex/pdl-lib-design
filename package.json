@@ -1,0 +1,38 @@
+{
+  "name": "@pdl-lex/design",
+  "version": "0.1.0",
+  "description": "Gemeinsames Designsystem der LexoTerm-Werkzeuge (Tokens, Schriften, Icons, Logo)",
+  "license": "CC-BY-4.0",
+  "author": "Wolfgang Huang, Bayerische Akademie der Wissenschaften",
+  "repository": { "type": "git", "url": "git+https://github.com/pdl-lex/pdl-lib-design.git" },
+  "type": "module",
+  "files": ["dist", "css", "assets", "LICENSE", "THIRD_PARTY.md", "KONVENTIONEN.md"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./tokens.css": "./css/tokens.css",
+    "./fonts.css": "./css/fonts.css",
+    "./assets/*": "./assets/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": ["*.css"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node tools/fonts-css.mjs > css/fonts.css",
+    "check": "node tools/check-drift.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans": "^5.3.1",
+    "@fontsource-variable/noto-sans-mono": "^5.3.1",
+    "@fontsource-variable/noto-serif": "^5.3.1",
+    "lucide-react": "^1.93.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "react": "^19.2.0",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,62 @@
+# pdl-lib-design
+
+Design-Grundlagen für die LexoTerm-Werkzeuge und -Register der BAdW.
+
+| Ordner | Inhalt |
+|---|---|
+| [`design_handoff_tools/`](design_handoff_tools/) | Werkzeug-Oberfläche (Workbench-Layout: Modul-Rail, Konfigurator, Ergebnis-Panel, Befehlspalette, Statuszeile) |
+| [`design_handoff_register/`](design_handoff_register/) | Register-Oberfläche (am Beispiel des Fischer-Registers) |
+
+**Verbindlich für alle Oberflächen: [KONVENTIONEN.md](KONVENTIONEN.md)** (Statuszeile, Versionsnummer,
+Icons aus lucide, Logo und Favicon, lokale Schriften, Befehlspalette, Datenschutz, Info-Seite).
+Die Konventionen gehen den Handoffs vor. Wenn sich in einem Tool eine Konvention ändert, wird sie hier nachgezogen.
+
+| Weitere Ordner | Inhalt |
+|---|---|
+| [`src/`](src/) | Quellcode des Pakets: `Icon`, `ICONS`, `Logo`, `useIsMobile`, `kc()` |
+| [`css/`](css/) | `tokens.css` (maßgebliche Fassung), `fonts.css` (erzeugt) |
+| [`dist/`](dist/) | gebautes Paket (`.js`, `.d.ts`), eingecheckt |
+| [`assets/`](assets/) | `lexoterm_logo.svg`, `favicon.ico`: in `public/` jedes Tools |
+| [`tools/`](tools/) | `fonts-css.mjs` (erzeugt `css/fonts.css`), `check-drift.mjs` + `drift.json` (Abweichungsprüfung) |
+| [`licenses/`](licenses/) | Lizenztexte der Fremdkomponenten, siehe [THIRD_PARTY.md](THIRD_PARTY.md) |
+
+Jeder Handoff-Ordner enthält ein README mit der Beschreibung, `prototype/` mit einem HTML-Prototyp
+und `tokens.css` (Design-Tokens, hell und dunkel) sowie Referenz-Screenshots.
+
+Die Prototypen sind **Design-Referenzen, kein Produktionscode**. Sie laden React, Babel und die
+Noto-Schriften zur Laufzeit von CDNs (unpkg, Google Fonts) und sind nur zum Ansehen gedacht.
+
+## Paket `@pdl-lex/design`
+
+Die React-Tools binden das Repo als npm-Paket mit fester Version direkt aus GitHub ein:
+
+```sh
+npm install github:pdl-lex/pdl-lib-design#v0.1.0
+```
+
+```tsx
+// main.tsx
+import '@pdl-lex/design/fonts.css'
+import '@pdl-lex/design/tokens.css'
+import './styles/tokens.local.css'   // optional: einzelne Variablen überschreiben
+
+// im Code
+import { Icon, Logo, useIsMobile, kc } from '@pdl-lex/design'
+<Icon name="search" />                // Handoff-Name → lucide
+<Icon icon={Spline} />                // lucide-Icon direkt (nur in diesem Tool)
+```
+
+`lexoterm_logo.svg` und `favicon.ico` gehören in `public/` des Tools (`Logo` lädt die Datei von dort,
+`index.html` das Favicon); sie liegen unter `node_modules/@pdl-lex/design/assets/`.
+Voraussetzung: React ≥ 18 und Vite.
+
+**Neue Version:** Quelle in `src/` oder `css/tokens.css` ändern, `npm run build` (erzeugt `dist/` und
+`css/fonts.css`, beides wird eingecheckt), Version in `package.json` erhöhen, committen, Tag `vX.Y.Z`
+setzen und pushen. In den Tools die Version in `package.json` anheben.
+**Abweichungen prüfen:** `npm run check` (siehe [KONVENTIONEN.md](KONVENTIONEN.md) §11).
+
+## Lizenz
+
+Quellcode und Dokumentation: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+© 2026 Wolfgang Huang, Bayerische Akademie der Wissenschaften.
+Ausnahmen (Daten, Logo, Fremdkomponenten) stehen in [`LICENSE`](LICENSE) und [`THIRD_PARTY.md`](THIRD_PARTY.md).

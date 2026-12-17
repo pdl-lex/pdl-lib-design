@@ -1,0 +1,169 @@
+{
+  "$comment": "Welche Datei der Vorlage liegt in welchem Tool wo. Geprüft von tools/check-drift.mjs. Pfade der Tools relativ zum jeweiligen Repo, Repos liegen neben pdl-lib-design. Der Eintrag pdl-lib-design prüft die Kopien der Tokens in den Prototypen.",
+  "templates": {
+    "tokens": "css/tokens.css",
+    "icons": "src/icons.tsx",
+    "logo": "assets/lexoterm_logo.svg",
+    "favicon": "assets/favicon.ico"
+  },
+  "families": {
+    "fonts": "Schriften (fonts.css, erzeugt mit tools/fonts-css.mjs)",
+    "useIsMobile": "Hook useIsMobile",
+    "widgets": "design/widgets.tsx",
+    "ui": "design/ui.tsx (Komponenten)",
+    "ui-styles": "styles/ui.ts (Stil-Objekte)",
+    "agGrid": "AG-Grid-Theme",
+    "Header": "Kopfzeile",
+    "StatusBar": "Statuszeile",
+    "CommandPalette": "Befehlspalette (Strg+K)"
+  },
+  "tools": {
+    "pdl-lib-design": {
+      "tokens": [
+        "design_handoff_tools/prototype/tokens.css",
+        "design_handoff_register/prototype/tokens.css"
+      ]
+    },
+    "pdl-lt-adlorg": {
+      "tokens": "src/styles/tokens.css",
+      "fonts": "src/styles/fonts.css",
+      "logo": "public/lexoterm_logo.svg",
+      "favicon": "public/favicon.ico",
+      "Header": "src/components/Header.tsx",
+      "CommandPalette": "src/components/CommandPalette.tsx"
+    },
+    "pdl-lt-dictconsistency": {
+      "tokens": "frontend/src/styles/tokens.css",
+      "fonts": "frontend/src/design/fonts.css",
+      "icons": "frontend/src/design/icons.tsx",
+      "logo": [
+        "frontend/public/lexoterm_logo.svg",
+        "assets/lexoterm_logo.svg",
+        "lexoterm_logo.svg"
+      ],
+      "favicon": [
+        "frontend/public/favicon.ico",
+        "assets/favicon.ico"
+      ],
+      "useIsMobile": "frontend/src/design/useIsMobile.ts",
+      "widgets": "frontend/src/design/widgets.tsx",
+      "agGrid": "frontend/src/design/agGrid.ts",
+      "Header": "frontend/src/layout/Header.tsx",
+      "StatusBar": "frontend/src/layout/StatusBar.tsx",
+      "CommandPalette": "frontend/src/layout/CommandPalette.tsx"
+    },
+    "pdl-lt-dictgraph": {
+      "tokens": "frontend/src/styles/tokens.css",
+      "fonts": "frontend/src/design/fonts.css",
+      "icons": "frontend/src/design/icons.tsx",
+      "logo": "frontend/public/lexoterm_logo.svg",
+      "favicon": "frontend/public/favicon.ico",
+      "useIsMobile": "frontend/src/design/useIsMobile.ts",
+      "widgets": "frontend/src/design/widgets.tsx",
+      "ui": "frontend/src/design/ui.tsx",
+      "Header": "frontend/src/layout/Header.tsx",
+      "StatusBar": "frontend/src/layout/StatusBar.tsx",
+      "CommandPalette": "frontend/src/layout/CommandPalette.tsx"
+    },
+    "pdl-lt-modelplayground": {
+      "tokens": "frontend/src/styles/tokens.css",
+      "fonts": "frontend/src/styles/fonts.css",
+      "logo": [
+        "frontend/public/lexoterm_logo.svg",
+        "assets/lexoterm_logo.svg"
+      ],
+      "favicon": [
+        "frontend/public/favicon.ico",
+        "assets/favicon.ico"
+      ],
+      "ui-styles": "frontend/src/styles/ui.ts",
+      "Header": "frontend/src/layout/AppHeader.tsx",
+      "StatusBar": "frontend/src/layout/StatusBar.tsx",
+      "CommandPalette": "frontend/src/layout/CommandPalette.tsx"
+    },
+    "pdl-lt-ocrpipeline": {
+      "tokens": "frontend/src/styles/tokens.css",
+      "fonts": "frontend/src/styles/fonts.css",
+      "logo": "frontend/public/lexoterm_logo.svg",
+      "favicon": "frontend/public/favicon.ico",
+      "ui-styles": "frontend/src/styles/ui.ts",
+      "agGrid": "frontend/src/styles/agGrid.ts",
+      "Header": "frontend/src/layout/AppHeader.tsx",
+      "StatusBar": "frontend/src/layout/StatusBar.tsx",
+      "CommandPalette": "frontend/src/layout/CommandPalette.tsx"
+    },
+    "pdl-lt-sgpredict": {
+      "tokens": "frontend/src/styles/tokens.css",
+      "fonts": "frontend/src/design/fonts.css",
+      "icons": "frontend/src/design/icons.tsx",
+      "logo": [
+        "frontend/public/lexoterm_logo.svg",
+        "assets/lexoterm_logo.svg"
+      ],
+      "favicon": [
+        "frontend/public/favicon.ico",
+        "assets/favicon.ico"
+      ],
+      "widgets": "frontend/src/design/widgets.tsx",
+      "ui": "frontend/src/design/ui.tsx",
+      "Header": "frontend/src/layout/Header.tsx",
+      "StatusBar": "frontend/src/layout/StatusBar.tsx",
+      "CommandPalette": "frontend/src/layout/CommandPalette.tsx"
+    },
+    "pdl-lt-stopword": {
+      "tokens": "src/styles/tokens.css",
+      "fonts": "src/design/fonts.css",
+      "icons": "src/design/icons.tsx",
+      "logo": "public/lexoterm_logo.svg",
+      "favicon": "public/favicon.ico",
+      "useIsMobile": "src/design/useIsMobile.ts",
+      "widgets": "src/design/widgets.tsx",
+      "ui": "src/design/ui.tsx",
+      "Header": "src/layout/Header.tsx",
+      "StatusBar": "src/layout/StatusBar.tsx",
+      "CommandPalette": "src/layout/CommandPalette.tsx"
+    },
+    "pdl-lt-vsv": {
+      "tokens": "frontend/src/styles/tokens.css",
+      "fonts": "frontend/src/design/fonts.css",
+      "icons": "frontend/src/design/icons.tsx",
+      "logo": "frontend/public/lexoterm_logo.svg",
+      "favicon": "frontend/public/favicon.ico",
+      "Header": "frontend/src/ui/Header.tsx",
+      "StatusBar": "frontend/src/ui/StatusBar.tsx",
+      "CommandPalette": "frontend/src/ui/CommandPalette.tsx"
+    }
+  },
+  "exceptions": [
+    {
+      "tool": "pdl-lt-adlorg",
+      "file": "fonts",
+      "reason": "Mantine-App mit eigener fonts.css, bewusst ohne Serif und Kursiv."
+    },
+    {
+      "tool": "pdl-lt-dictconsistency",
+      "file": "icons",
+      "reason": "Kopie vom Stand vor dem Paket; wird beim Umstellen durch den Import aus @pdl-lex/design ersetzt."
+    },
+    {
+      "tool": "pdl-lt-dictgraph",
+      "file": "icons",
+      "reason": "Kopie vom Stand vor dem Paket; wird beim Umstellen durch den Import aus @pdl-lex/design ersetzt."
+    },
+    {
+      "tool": "pdl-lt-sgpredict",
+      "file": "icons",
+      "reason": "Kopie vom Stand vor dem Paket; wird beim Umstellen durch den Import aus @pdl-lex/design ersetzt."
+    },
+    {
+      "tool": "pdl-lt-stopword",
+      "file": "icons",
+      "reason": "Kopie vom Stand vor dem Paket; wird beim Umstellen durch den Import aus @pdl-lex/design ersetzt."
+    },
+    {
+      "tool": "pdl-lt-vsv",
+      "file": "icons",
+      "reason": "Kopie vom Stand vor dem Paket; wird beim Umstellen durch den Import aus @pdl-lex/design ersetzt."
+    }
+  ]
+}

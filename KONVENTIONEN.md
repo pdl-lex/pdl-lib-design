@@ -1,0 +1,180 @@
+# Konventionen für LexoTerm-Oberflächen
+
+Diese Regeln gelten für alle Werkzeuge (`pdl-lt-*`) und Register-Oberflächen (`pdl-register-*`).
+Sie gehen den beiden Handoffs vor: Wo `design_handoff_tools/` oder `design_handoff_register/`
+etwas anderes zeigen, gilt dieses Dokument.
+
+**Pflege:** Wird in einem Tool eine Oberflächen-Konvention geändert oder neu eingeführt, kommt
+sie hierher zurück (Dokument, Prototyp, `assets/`), damit neue Tools vom richtigen Stand ausgehen.
+
+## 1 · Statuszeile
+
+- **Links:** Zustand des Werkzeugs, z.B. Datenquelle, Verbindungen (mit farbigem Punkt),
+  letzter Lauf, Anzahl Einträge.
+- **Rechts außen:** die Versionsnummer als `v1.2.3`, abgesetzt durch eine Trennlinie.
+- Davor optional ein Hinweis auf die Tastenkürzel (`Strg+K Befehle · ? Hilfe`).
+- **Keine Angaben ohne Informationswert**, z.B. „UTF-8“.
+- Ein **Sprachkürzel** („DE“) steht nur da, wenn sich die Sprache umschalten lässt. Dann ist es klickbar.
+
+## 2 · Versionsnummer
+
+Es gibt genau **eine Quelle**: `package.json` (Frontend) bzw. `pyproject.toml` (Python).
+Die Nummer wird nie im Code hartkodiert.
+
+```ts
+// vite.config.ts
+import pkg from "./package.json" with { type: "json" };
+export default defineConfig({ define: { __APP_VERSION__: JSON.stringify(pkg.version) } });
+
+// src/vite-env.d.ts
+declare const __APP_VERSION__: string;
+```
+
+Angezeigt wird sie als `v{__APP_VERSION__}` rechts außen in der Statuszeile (§1).
+
+Python-Backends lesen die Nummer mit `importlib.metadata.version("<paketname>")`. Bei Bedarf
+liefern sie sie über die API aus. Werden Register-Oberflächen generiert, schreibt der Generator
+die Nummer aus `pyproject.toml` in die Seite: `pdl_registerfunktionen.frontend.project_version()`.
+Frontend und Backend eines Tools tragen dieselbe Nummer.
+
+## 3 · Icons
+
+- **Alle Icons stammen aus [lucide](https://lucide.dev)** (ISC-Lizenz). Selbst gezeichnete Icons sind nicht erlaubt.
+  - React: `Icon` aus dem Paket `@pdl-lex/design` (Quelle [`src/icons.tsx`](src/icons.tsx)):
+    `<Icon name="search" />` bildet die Handoff-Namen auf lucide ab. Ein Icon für alle kommt
+    in `ICONS` dazu; ein Icon nur für ein Tool geht direkt: `<Icon icon={Spline} />`.
+    Ohne das Paket (z. B. adlorg mit Mantine): `import { Search } from "lucide-react"`.
+  - Generierte Seiten (Register): Platzhalter `<svg data-icon="search"></svg>`, eingesetzt von
+    `pdl_registerfunktionen.frontend.inline_icons()`. Die SVGs holt `fetch_vendor` einmalig
+    aus `lucide-static` nach `assets/vendor/lucide/`.
+- Größe 14–16 px in Leisten und Buttons, `strokeWidth` 2 (lucide-Standard), Farbe `currentColor`.
+- **Ausnahme:** SVG-Zeichenflächen wie Graphen, Diagramme, Sparkbars und Overlays auf Scans.
+  Das sind Inhalte, keine Icons.
+
+Die Prototypen und `src/icons.tsx` verwenden die Namen des Handoffs. Sie zeigen auf diese
+lucide-Icons (weitere stehen in `src/icons.tsx`, z.B. `warn` → `triangle-alert`, `api` → `code-xml`):
+
+| Prototyp | lucide | Prototyp | lucide | Prototyp | lucide |
+|---|---|---|---|---|---|
+| search | `search` | settings | `settings` | sparkle | `sparkle` |
+| chevron | `chevron-right` | grid | `layout-grid` | pin | `pin` |
+| chevDown | `chevron-down` | table | `table` | panelL | `panel-left` |
+| plus | `plus` | file | `file` | panelR | `panel-right` |
+| x | `x` | folder | `folder` | panelB | `panel-bottom` |
+| check | `check` | book | `book-open` | panelT | `panel-top` |
+| download | `download` | flask | `flask-conical` | layers | `layers` |
+| upload | `upload` | command | `command` | menu | `menu` |
+| play | `play` | bolt | `zap` | chart | `chart-column` |
+| filter | `funnel` | refresh | `refresh-cw` | dot | `dot` |
+| sun | `sun` | moon | `moon` | diamond | `diamond` |
+
+## 4 · Logo und Favicon
+
+- Logo: [`assets/lexoterm_logo.svg`](assets/lexoterm_logo.svg). Favicon: [`assets/favicon.ico`](assets/favicon.ico).
+- Beide Dateien kommen nach `public/` (bzw. neben die `index.html`) und werden als Datei eingebunden,
+  nicht nachgezeichnet und nicht als Data-URI:
+
+  ```html
+  <link rel="icon" href="/favicon.ico">
+  <img src="/lexoterm_logo.svg" alt="LexoTerm" width="18" height="18">
+  ```
+
+  In React macht das `Logo` aus `@pdl-lex/design`. Register-Generatoren kopieren beide Dateien mit
+  `pdl_registerfunktionen.frontend.copy_brand()` ins Bundle, `brand_head()` liefert den `<link>`.
+
+## 5 · Schriften und externe Ressourcen
+
+- Die Schriften sind Noto Sans (Oberfläche), Noto Sans Mono (Kennzahlen, Kürzel, Tastenbadges)
+  und Noto Serif (Textinhalte).
+- **Sie liegen lokal.** React-Tools binden `import '@pdl-lex/design/fonts.css'` ein. Das Paket
+  hängt von `@fontsource-variable/noto-sans`, `…/noto-sans-mono` und `…/noto-serif` ab; seine
+  `css/fonts.css` erzeugt [`tools/fonts-css.mjs`](tools/fonts-css.mjs) beim Paket-Build
+  (alle Zeichenbereiche, Familiennamen wie in `tokens.css`). Vite kopiert die woff2-Dateien in den Build.
+
+  Register-Seiten bekommen die Schriften über `pdl_registerfunktionen.frontend.copy_vendor()` nach
+  `vendor/fonts/`.
+- **Zur Laufzeit gibt es keine CDN-Aufrufe**: kein Google Fonts, kein unpkg/jsdelivr. Bibliotheken
+  wie AG Grid liegen in `vendor/` oder kommen aus `node_modules`.
+- Die Prototypen in diesem Repo laden React, Babel und die Schriften vom CDN. Sie sind nur zum
+  Ansehen gedacht und kein Vorbild für den Code.
+
+## 6 · Befehlspalette (Strg+K)
+
+- Gilt für die Werkzeuge (`pdl-lt-*`). **Register-Oberflächen brauchen keine Befehlspalette**
+  (entschieden 2026-12-16); dort fokussiert `Strg+F` die Suche.
+- Jedes Werkzeug mit Oberfläche hat eine Befehlspalette, die sich mit `Strg+K` öffnet (macOS: `⌘K`)
+  und mit `Esc` schließt.
+- Sie enthält mindestens die Module bzw. Ansichten, die Hauptaktionen und die Einstellungen
+  (Theme, Anordnung und Sprache, falls umschaltbar).
+- Sie ist vollständig per Tastatur bedienbar: `↑`/`↓` wählen aus, `↵` führt aus.
+- Das Badge im Header zeigt das Kürzel passend zum Betriebssystem und öffnet die Palette per Klick.
+- Vorlagen: `pdl-lt-dictgraph/frontend/src/layout/CommandPalette.tsx` (React mit `design/`),
+  `pdl-lt-vsv/frontend/src/ui/CommandPalette.tsx` (CSS-Klassen statt Inline-Styles).
+
+## 7 · Gespeicherte Daten und Datenschutz
+
+- Im Browser werden nur Einstellungen gespeichert (`localStorage`), z.B. Theme, Anordnung und
+  Sprache. Die Schlüssel tragen ein Präfix pro Werkzeug (`<tool>.theme`).
+- Jedes Werkzeug, das Cookies (z.B. ein Session-Cookie beim Login) oder `localStorage` nutzt,
+  nennt das im Datenschutzhinweis auf der Info-Seite.
+
+## 8 · Info-Seite
+
+Jedes Werkzeug hat eine Info-Seite mit demselben Aufbau:
+
+1. Zweck des Werkzeugs (zwei bis drei Sätze)
+2. Version (aus derselben Quelle wie die Statuszeile)
+3. Lizenz (Code und Daten getrennt): Code und Dokumentation CC BY 4.0, © Wolfgang Huang,
+   Bayerische Akademie der Wissenschaften; Daten mit ihrer eigenen Lizenz
+4. Link zum Quellcode: `https://github.com/pdl-lex/<repo>`
+5. Kontakt
+6. Links zu Impressum und Datenschutz
+
+## 9 · Farben
+
+- Farben kommen **nur aus den Tokens** (`var(--lt-…)` aus `tokens.css`). Hexwerte im Code sind ein
+  Fehler, weil sie den dunklen Modus brechen. Ausnahme sind Exporte, die für sich allein stehen
+  (SVG/PNG einer Zeichenfläche). Ergänzungen kommen in eine eigene CSS-Datei, `tokens.css` bleibt
+  unverändert.
+- **Blau (`--lt-info`, Linkfarben) ist für Klickbares reserviert.** Blaue Schrift liest man als Link.
+  Nicht klickbare Labels, Kategorien und Typen bekommen eine andere Farbe. Ein blau dargestellter
+  Verweis muss klickbar sein, bevorzugt, oder wird umgefärbt.
+  Beispiel Register: Das Verweisziel und die Typ-Angabe „Verweis“ (in der Tabelle und als Badge
+  in der Detailansicht) springen beide zum Ziel-Eintrag. Klickbare Verweise sind gestrichelt
+  unterstrichen, beim Hover durchgezogen.
+
+## 10 · Tabellen
+
+- Tabellen werden immer mit **AG Grid** gebaut (`ag-grid-community`, in React mit `ag-grid-react`),
+  nicht mit eigenen `<table>`-Komponenten.
+- Sortieren, Spaltenfilter und eine Suche über alle Spalten gehören dazu.
+- Das Theme kommt aus den Tokens: `themeQuartz.withParams({ … var(--lt-…) … })`. So wechselt es
+  Hell und Dunkel automatisch.
+- Vorlagen: `pdl-lt-sgpredict/frontend/src/design/grid.tsx`,
+  `pdl-lt-ocrpipeline/frontend/src/components/DataTable.tsx`.
+
+## 11 · Offen
+
+- **Sprache:** Die Oberflächen sind deutsch. Ob alle Werkzeuge zusätzlich Englisch anbieten
+  (wie `pdl-lt-stopword` über `i18n.ts`), ist noch nicht entschieden.
+- **Gemeinsames Paket `@pdl-lex/design`** (seit v0.1.0): Die Tools binden es mit fester Version
+  direkt aus GitHub ein, ohne npm-Registry. Umfang: `tokens.css`, `fonts.css`, `Icon`/`ICONS`/`Logo`,
+  `useIsMobile`, `kc()`/`IS_MAC`, Logo und Favicon unter `assets/`. Nutzung siehe [README](README.md).
+  Abweichungen bleiben möglich: eine eigene `tokens.local.css` nach `tokens.css`, die einzelne
+  Variablen überschreibt; Icons nur für ein Tool über `<Icon icon={…} />`. Header, StatusBar,
+  CommandPalette, widgets und ui sind noch je Tool kopiert (Gerüste folgen, wenn sie angeglichen sind).
+- **Abweichungen prüfen:** `node tools/check-drift.mjs` zeigt, wo die Kopien in den Tools von
+  den Vorlagen abweichen und welche Tools bei Dateien ohne Vorlage (widgets, ui, StatusBar …)
+  dieselbe Fassung haben. Die Zuordnung steht in `tools/drift.json`, gewollte Abweichungen
+  mit Begründung unter `exceptions`. `--diff <tool> <datei> [<tool2>]` zeigt den Unterschied.
+
+## 12 · Lizenz
+
+- Jedes Repo hat eine `LICENSE`: Code und Dokumentation stehen unter **CC BY 4.0**, Urheber ist
+  „Wolfgang Huang, Bayerische Akademie der Wissenschaften“. Vorlage ist `LICENSE` in diesem Repo.
+- Unter „Nicht erfasst sind“ stehen Daten mit eigener Lizenz, das LexoTerm-Logo und mitgelieferte
+  Fremdkomponenten.
+- Fremdkomponenten, die im Repo liegen (`vendor/`, Schriften, Schemas, Modelle), stehen in
+  `THIRD_PARTY.md`. Abhängigkeiten aus npm und PyPI gehören nicht dazu.
+- Lizenzfeld `"license": "CC-BY-4.0"` in `package.json` und `license = "CC-BY-4.0"` in
+  `pyproject.toml`, dazu ein Abschnitt „Lizenz“ im README.

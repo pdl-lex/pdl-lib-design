@@ -1,0 +1,10 @@
+# Local working files (Claude, notes, secrets, editor) - never versioned
+CLAUDE.md
+.claude/
+start.txt
+internal/
+.env
+.vscode/
+
+# Build
+node_modules/
