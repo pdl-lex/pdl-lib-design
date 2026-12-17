@@ -12,7 +12,8 @@ sie hierher zurück (Dokument, Prototyp, `assets/`), damit neue Tools vom richti
 - **Links:** Zustand des Werkzeugs, z.B. Datenquelle, Verbindungen (mit farbigem Punkt),
   letzter Lauf, Anzahl Einträge.
 - **Rechts außen:** die Versionsnummer als `v1.2.3`, abgesetzt durch eine Trennlinie.
-- Davor optional ein Hinweis auf die Tastenkürzel (`Strg+K Befehle · ? Hilfe`).
+- **Kein Hinweis auf `Strg+K`** in der Statuszeile (entschieden 2026-12-17): Das Kürzel steht nur
+  im Befehlsfeld im Header (§6).
 - **Keine Angaben ohne Informationswert**, z.B. „UTF-8“.
 - Ein **Sprachkürzel** („DE“) steht nur da, wenn sich die Sprache umschalten lässt. Dann ist es klickbar.
 
@@ -108,6 +109,7 @@ lucide-Icons (weitere stehen in `src/icons.tsx`, z.B. `warn` → `triangle-alert
   (Theme, Anordnung und Sprache, falls umschaltbar).
 - Sie ist vollständig per Tastatur bedienbar: `↑`/`↓` wählen aus, `↵` führt aus.
 - Das Badge im Header zeigt das Kürzel passend zum Betriebssystem und öffnet die Palette per Klick.
+  Das ist der einzige sichtbare Hinweis auf `Strg+K` (nicht in der Statuszeile, §1).
 - Vorlagen: `pdl-lt-dictgraph/frontend/src/layout/CommandPalette.tsx` (React mit `design/`),
   `pdl-lt-vsv/frontend/src/ui/CommandPalette.tsx` (CSS-Klassen statt Inline-Styles).
 
@@ -179,3 +181,18 @@ Jedes Werkzeug hat eine Info-Seite mit demselben Aufbau:
   `THIRD_PARTY.md`. Abhängigkeiten aus npm und PyPI gehören nicht dazu.
 - Lizenzfeld `"license": "CC-BY-4.0"` in `package.json` und `license = "CC-BY-4.0"` in
   `pyproject.toml`, dazu ein Abschnitt „Lizenz“ im README.
+
+## 13 · Layout: Navigation und Parameter-Spalte
+
+Gilt für die Werkzeuge mit Workbench-Layout (Header, Rail, Parameter-Spalte, Ergebnis, Statuszeile).
+
+- **Rail (Navigation, Icon-Menü):** standardmäßig **ausgeklappt und angepinnt** (248 px, mit Beschriftung).
+  Der Pin-Knopf (`pin`) im Kopf der Rail löst sie: Dann schrumpft sie auf die Icon-Leiste (56 px) und
+  klappt beim Überfahren mit der Maus als Overlay auf.
+- **Parameter-Spalte (Konfigurator):** verhält sich genauso. Standard: **ausgeklappt und angepinnt**.
+  Pin-Knopf im Spaltenkopf; gelöst schrumpft sie auf eine schmale Leiste mit Titel und klappt beim
+  Überfahren als Overlay über dem Ergebnis auf. Bei der Anordnung „unten“ gilt dasselbe in der Höhe.
+- **Beide Zustände werden gemerkt** (`localStorage`: `lt.railPinned`, `lt.panePinned`), wie Theme und
+  Anordnung. Beim ersten Besuch ist beides angepinnt.
+- In der Befehlspalette (§6) gibt es dafür je einen Eintrag („Navigation anpinnen/lösen“,
+  „Parameter anpinnen/lösen“).
