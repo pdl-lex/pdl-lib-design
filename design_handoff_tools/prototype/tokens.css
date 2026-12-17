@@ -43,6 +43,7 @@
   --lt-primary-hover:  var(--lt-g-600);
   --lt-primary-soft:   var(--lt-g-50);
   --lt-primary-line:   var(--lt-g-200);
+  --lt-primary-strong: var(--lt-g-700);   /* Text auf --lt-primary-soft */
   --lt-on-primary:     #ffffff;
 
   /* Status colors --------------------------------------------------- */
@@ -116,6 +117,7 @@
   --lt-primary-hover: var(--lt-g-300);
   --lt-primary-soft:  rgba(78, 168, 123, 0.14);
   --lt-primary-line:  rgba(78, 168, 123, 0.30);
+  --lt-primary-strong: var(--lt-g-300);
   --lt-on-primary:    #0d2719;
 
   --lt-warn:       #d8a652;

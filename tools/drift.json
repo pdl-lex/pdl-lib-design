@@ -9,8 +9,6 @@
   "families": {
     "fonts": "Schriften (fonts.css, erzeugt mit tools/fonts-css.mjs)",
     "useIsMobile": "Hook useIsMobile",
-    "widgets": "design/widgets.tsx",
-    "ui": "design/ui.tsx (Komponenten)",
     "ui-styles": "styles/ui.ts (Stil-Objekte)",
     "agGrid": "AG-Grid-Theme",
     "Header": "Kopfzeile",
@@ -41,7 +39,6 @@
         "frontend/public/favicon.ico",
         "assets/favicon.ico"
       ],
-      "widgets": "frontend/src/design/widgets.tsx",
       "agGrid": "frontend/src/design/agGrid.ts",
       "Header": "frontend/src/layout/Header.tsx",
       "StatusBar": "frontend/src/layout/StatusBar.tsx",
@@ -51,8 +48,6 @@
     "pdl-lt-dictgraph": {
       "logo": "frontend/public/lexoterm_logo.svg",
       "favicon": "frontend/public/favicon.ico",
-      "widgets": "frontend/src/design/widgets.tsx",
-      "ui": "frontend/src/design/ui.tsx",
       "Header": "frontend/src/layout/Header.tsx",
       "StatusBar": "frontend/src/layout/StatusBar.tsx",
       "CommandPalette": "frontend/src/layout/CommandPalette.tsx",
@@ -92,8 +87,6 @@
         "frontend/public/favicon.ico",
         "assets/favicon.ico"
       ],
-      "widgets": "frontend/src/design/widgets.tsx",
-      "ui": "frontend/src/design/ui.tsx",
       "Header": "frontend/src/layout/Header.tsx",
       "StatusBar": "frontend/src/layout/StatusBar.tsx",
       "CommandPalette": "frontend/src/layout/CommandPalette.tsx",
@@ -102,8 +95,6 @@
     "pdl-lt-stopword": {
       "logo": "public/lexoterm_logo.svg",
       "favicon": "public/favicon.ico",
-      "widgets": "src/design/widgets.tsx",
-      "ui": "src/design/ui.tsx",
       "Header": "src/layout/Header.tsx",
       "StatusBar": "src/layout/StatusBar.tsx",
       "CommandPalette": "src/layout/CommandPalette.tsx",
