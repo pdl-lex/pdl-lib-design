@@ -5,6 +5,7 @@
 // sonst bricht der dunkle Modus. Wer einen Baustein anders braucht, baut im Tool
 // einen eigenen; die Stil-Objekte `cardStyle` und `inputStyle` helfen dabei.
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type Ref } from 'react'
+import type { LucideIcon } from 'lucide-react'
 import { Icon, type IconName } from './icons.js'
 import { Kbd } from './widgets.js'
 
@@ -174,11 +175,14 @@ export function GhostButton({ children, icon, onClick, disabled, full, active, t
   )
 }
 
-/** Quadratische Schaltfläche nur mit Icon; `title` dient zugleich als aria-label. */
+/**
+ * Quadratische Schaltfläche nur mit Icon; `title` dient zugleich als aria-label.
+ * Icon per Handoff-Name (`name`) oder direkt als lucide-Icon (`icon`).
+ */
 export function IconButton({
-  name, onClick, title, size = 28, active = false, disabled = false, tone,
+  name, icon, onClick, title, size = 28, active = false, disabled = false, tone,
 }: {
-  name: IconName; onClick?: () => void; title?: string; size?: number
+  name?: IconName; icon?: LucideIcon; onClick?: () => void; title?: string; size?: number
   active?: boolean; disabled?: boolean; tone?: 'err'
 }) {
   const color = disabled
@@ -196,7 +200,7 @@ export function IconButton({
         color, cursor: disabled ? 'default' : 'pointer', flexShrink: 0, padding: 0,
       }}
     >
-      <Icon name={name} size={Math.round(size * 0.5)} />
+      <Icon name={name} icon={icon} size={Math.round(size * 0.5)} />
     </button>
   )
 }
@@ -244,6 +248,33 @@ export function TextInput({
         if (onEnter && e.key === 'Enter' && !e.defaultPrevented) onEnter()
       }}
       style={{ ...inputStyle, ...(mono ? { fontFamily: 'var(--lt-font-mono)' } : {}), ...style }}
+    />
+  )
+}
+
+/** Mehrzeiliges Textfeld. Mit `autosize` wächst es mit dem Inhalt (ab `minRows` Zeilen). */
+export function TextArea({
+  value, onChange, placeholder, minRows = 3, autosize = false, mono = false, style,
+}: {
+  value: string; onChange: (value: string) => void; placeholder?: string
+  minRows?: number; autosize?: boolean; mono?: boolean; style?: CSSProperties
+}) {
+  const ref = useRef<HTMLTextAreaElement | null>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!autosize || !el) return
+    el.style.height = 'auto'
+    el.style.height = `${el.scrollHeight + 2}px`
+  }, [autosize, value])
+  return (
+    <textarea
+      ref={ref} value={value} placeholder={placeholder} rows={minRows}
+      onChange={(e) => onChange(e.target.value)}
+      style={{
+        ...inputStyle, height: 'auto', padding: '6px 9px', lineHeight: 1.45,
+        resize: autosize ? 'none' : 'vertical', overflow: autosize ? 'hidden' : 'auto',
+        ...(mono ? { fontFamily: 'var(--lt-font-mono)' } : {}), ...style,
+      }}
     />
   )
 }
@@ -317,22 +348,28 @@ export function Toggle({
   )
 }
 
-/** Kontrollkästchen, optional mit Farbfeld (`swatch`) und Anzahl rechts. */
+/**
+ * Kontrollkästchen, optional mit Farbfeld (`swatch`) und Anzahl rechts. Bei mehrzeiligen
+ * Beschriftungen `align="start"`: das Kästchen steht dann an der ersten Zeile.
+ */
 export function Checkbox({
-  checked, onChange, label, swatch, count, disabled = false,
+  checked, onChange, label, swatch, count, disabled = false, align = 'center',
 }: {
   checked: boolean; onChange: (v: boolean) => void; label: ReactNode
-  swatch?: string; count?: ReactNode; disabled?: boolean
+  swatch?: string; count?: ReactNode; disabled?: boolean; align?: 'center' | 'start'
 }) {
   return (
     <label style={{
-      display: 'flex', alignItems: 'center', gap: 8,
+      display: 'flex', alignItems: align === 'start' ? 'flex-start' : 'center', gap: 8,
       cursor: disabled ? 'default' : 'pointer', opacity: disabled ? 0.45 : 1,
     }}>
       <input
         type="checkbox" checked={checked} disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
-        style={{ accentColor: 'var(--lt-primary)', width: 14, height: 14, flexShrink: 0, margin: 0 }}
+        style={{
+          accentColor: 'var(--lt-primary)', width: 14, height: 14, flexShrink: 0, margin: 0,
+          marginTop: align === 'start' ? 2 : 0,
+        }}
       />
       {swatch && (
         <span style={{ width: 10, height: 10, borderRadius: 2, background: swatch, flexShrink: 0 }} />

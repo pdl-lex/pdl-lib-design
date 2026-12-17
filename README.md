@@ -51,11 +51,13 @@ import { Icon, Logo, useIsMobile, kc } from '@pdl-lex/design'
 ```
 
 **Komponenten** (seit v0.3.0, zusammengeführt aus dictgraph, stopword und sgpredict):
-- `widgets.tsx`: `Sparkbars`, `HBar`, `Diff`, `Segmented`, `Kbd`
+- `widgets.tsx`: `Sparkbars`, `HBar`, `Progress`, `Diff`, `Segmented`, `Kbd`
 - `ui.tsx`: `Card`, `Panel`, `SectionFold`, `PrimaryButton`, `GhostButton`, `IconButton`, `Field`,
-  `TextInput`, `NumberInput`, `Select`, `Toggle`, `Checkbox`, `RangeSlider`, `MonoBadge`, `Badge`,
-  `Pill`, `Callout`, `Eyebrow`, `EmptyState`, `Dialog`, `FilePicker` sowie die Stil-Objekte
+  `TextInput`, `TextArea`, `NumberInput`, `Select`, `Toggle`, `Checkbox`, `RangeSlider`, `MonoBadge`,
+  `Badge`, `Pill`, `Callout`, `Eyebrow`, `EmptyState`, `Dialog`, `FilePicker` sowie die Stil-Objekte
   `cardStyle` und `inputStyle`
+- `overlay.tsx` (seit v0.4.0, für adlorg ohne Mantine): `Tooltip`, `Menu` mit `MenuItem`,
+  `MenuLabel`, `MenuDivider`, `Drawer`
 
 Alle Farben über `--lt-*`. Wer einen Baustein anders braucht, baut im Tool einen eigenen.
 Werkzeugspezifisches bleibt im Tool (z. B. die AG-Grid-Tabelle von sgpredict).

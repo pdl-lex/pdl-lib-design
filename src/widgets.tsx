@@ -162,3 +162,25 @@ const kbdStyle: CSSProperties = {
 export function Kbd({ children }: { children: ReactNode }) {
   return <span style={kbdStyle}>{children}</span>
 }
+
+/** Gestapelter Balken aus Abschnitten (Werte in Prozent der ganzen Breite). */
+export function Progress({
+  sections, height = 4, radius = 2, track = 'var(--lt-bg-2)', style,
+}: {
+  sections: { value: number; color: string; label?: string }[]
+  height?: number; radius?: number; track?: string; style?: CSSProperties
+}) {
+  return (
+    <div style={{
+      display: 'flex', height, background: track, borderRadius: radius, overflow: 'hidden',
+      width: '100%', ...style,
+    }}>
+      {sections.map((s, i) => (
+        <div
+          key={i} title={s.label}
+          style={{ width: `${Math.min(100, Math.max(0, s.value))}%`, background: s.color, height: '100%' }}
+        />
+      ))}
+    </div>
+  )
+}

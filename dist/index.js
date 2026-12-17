@@ -4,5 +4,6 @@ export { Icon, Logo, ICONS } from './icons.js';
 export { useIsMobile } from './useIsMobile.js';
 export { IS_MAC, kc } from './platform.js';
 export { PinnablePanel, usePinned } from './PinnablePanel.js';
-export { Sparkbars, HBar, Diff, Segmented, Kbd } from './widgets.js';
-export { cardStyle, inputStyle, Card, Panel, SectionFold, PrimaryButton, GhostButton, IconButton, Field, TextInput, NumberInput, Select, Toggle, Checkbox, RangeSlider, MonoBadge, Badge, Pill, Callout, Eyebrow, EmptyState, Dialog, FilePicker, } from './ui.js';
+export { Sparkbars, HBar, Progress, Diff, Segmented, Kbd } from './widgets.js';
+export { cardStyle, inputStyle, Card, Panel, SectionFold, PrimaryButton, GhostButton, IconButton, Field, TextInput, TextArea, NumberInput, Select, Toggle, Checkbox, RangeSlider, MonoBadge, Badge, Pill, Callout, Eyebrow, EmptyState, Dialog, FilePicker, } from './ui.js';
+export { Tooltip, Menu, MenuItem, MenuLabel, MenuDivider, Drawer, } from './overlay.js';

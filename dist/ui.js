@@ -84,8 +84,11 @@ export function GhostButton({ children, icon, onClick, disabled, full, active, t
             ...style,
         }, children: [icon && _jsx(Icon, { name: icon, size: 13 }), children] }));
 }
-/** Quadratische Schaltfläche nur mit Icon; `title` dient zugleich als aria-label. */
-export function IconButton({ name, onClick, title, size = 28, active = false, disabled = false, tone, }) {
+/**
+ * Quadratische Schaltfläche nur mit Icon; `title` dient zugleich als aria-label.
+ * Icon per Handoff-Name (`name`) oder direkt als lucide-Icon (`icon`).
+ */
+export function IconButton({ name, icon, onClick, title, size = 28, active = false, disabled = false, tone, }) {
     const color = disabled
         ? 'var(--lt-fg-4)'
         : tone === 'err' ? 'var(--lt-err)'
@@ -96,7 +99,7 @@ export function IconButton({ name, onClick, title, size = 28, active = false, di
             background: active ? 'var(--lt-primary-soft)' : 'transparent',
             border: `1px solid ${active ? 'var(--lt-primary-line)' : 'transparent'}`,
             color, cursor: disabled ? 'default' : 'pointer', flexShrink: 0, padding: 0,
-        }, children: _jsx(Icon, { name: name, size: Math.round(size * 0.5) }) }));
+        }, children: _jsx(Icon, { name: name, icon: icon, size: Math.round(size * 0.5) }) }));
 }
 // ── Eingaben ────────────────────────────────────────────────────────────────
 /**
@@ -117,6 +120,22 @@ export function TextInput({ value, onChange, placeholder, type = 'text', mono = 
             if (onEnter && e.key === 'Enter' && !e.defaultPrevented)
                 onEnter();
         }, style: { ...inputStyle, ...(mono ? { fontFamily: 'var(--lt-font-mono)' } : {}), ...style } }));
+}
+/** Mehrzeiliges Textfeld. Mit `autosize` wächst es mit dem Inhalt (ab `minRows` Zeilen). */
+export function TextArea({ value, onChange, placeholder, minRows = 3, autosize = false, mono = false, style, }) {
+    const ref = useRef(null);
+    useEffect(() => {
+        const el = ref.current;
+        if (!autosize || !el)
+            return;
+        el.style.height = 'auto';
+        el.style.height = `${el.scrollHeight + 2}px`;
+    }, [autosize, value]);
+    return (_jsx("textarea", { ref: ref, value: value, placeholder: placeholder, rows: minRows, onChange: (e) => onChange(e.target.value), style: {
+            ...inputStyle, height: 'auto', padding: '6px 9px', lineHeight: 1.45,
+            resize: autosize ? 'none' : 'vertical', overflow: autosize ? 'hidden' : 'auto',
+            ...(mono ? { fontFamily: 'var(--lt-font-mono)' } : {}), ...style,
+        } }));
 }
 /** Zahlenfeld; Werte außerhalb von min/max werden begrenzt. */
 export function NumberInput({ value, onChange, min, max, step = 1, style, }) {
@@ -147,12 +166,18 @@ export function Toggle({ checked, onChange, label, disabled = false, }) {
                         boxShadow: 'var(--lt-shadow-1)', transition: 'left .12s ease',
                     } }) }), _jsx("span", { style: { fontSize: 12.5, flex: 1 }, children: label })] }));
 }
-/** Kontrollkästchen, optional mit Farbfeld (`swatch`) und Anzahl rechts. */
-export function Checkbox({ checked, onChange, label, swatch, count, disabled = false, }) {
+/**
+ * Kontrollkästchen, optional mit Farbfeld (`swatch`) und Anzahl rechts. Bei mehrzeiligen
+ * Beschriftungen `align="start"`: das Kästchen steht dann an der ersten Zeile.
+ */
+export function Checkbox({ checked, onChange, label, swatch, count, disabled = false, align = 'center', }) {
     return (_jsxs("label", { style: {
-            display: 'flex', alignItems: 'center', gap: 8,
+            display: 'flex', alignItems: align === 'start' ? 'flex-start' : 'center', gap: 8,
             cursor: disabled ? 'default' : 'pointer', opacity: disabled ? 0.45 : 1,
-        }, children: [_jsx("input", { type: "checkbox", checked: checked, disabled: disabled, onChange: (e) => onChange(e.target.checked), style: { accentColor: 'var(--lt-primary)', width: 14, height: 14, flexShrink: 0, margin: 0 } }), swatch && (_jsx("span", { style: { width: 10, height: 10, borderRadius: 2, background: swatch, flexShrink: 0 } })), _jsx("span", { style: { fontSize: 12.5, flex: 1, minWidth: 0 }, children: label }), count != null && _jsx(MonoBadge, { children: count })] }));
+        }, children: [_jsx("input", { type: "checkbox", checked: checked, disabled: disabled, onChange: (e) => onChange(e.target.checked), style: {
+                    accentColor: 'var(--lt-primary)', width: 14, height: 14, flexShrink: 0, margin: 0,
+                    marginTop: align === 'start' ? 2 : 0,
+                } }), swatch && (_jsx("span", { style: { width: 10, height: 10, borderRadius: 2, background: swatch, flexShrink: 0 } })), _jsx("span", { style: { fontSize: 12.5, flex: 1, minWidth: 0 }, children: label }), count != null && _jsx(MonoBadge, { children: count })] }));
 }
 export function RangeSlider({ value, min, max, step = 1, onChange, label, marks, }) {
     return (_jsxs("div", { style: { display: 'flex', flexDirection: 'column', gap: 2 }, children: [_jsxs("div", { style: { display: 'flex', alignItems: 'center', gap: 10 }, children: [_jsx("input", { type: "range", min: min, max: max, step: step, value: value, "aria-label": label, onChange: (e) => onChange(Number(e.target.value)), style: { flex: 1, accentColor: 'var(--lt-primary)', minWidth: 0 } }), _jsx(MonoBadge, { children: value })] }), marks && (_jsx("div", { style: {

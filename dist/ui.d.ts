@@ -1,4 +1,5 @@
 import { type CSSProperties, type KeyboardEvent, type ReactNode, type Ref } from 'react';
+import type { LucideIcon } from 'lucide-react';
 import { type IconName } from './icons.js';
 export declare const cardStyle: CSSProperties;
 export declare const inputStyle: CSSProperties;
@@ -47,9 +48,13 @@ export interface ButtonProps {
 }
 export declare function PrimaryButton({ children, icon, onClick, disabled, full, kbd, title, type, style }: ButtonProps): import("react").JSX.Element;
 export declare function GhostButton({ children, icon, onClick, disabled, full, active, title, type, style }: ButtonProps): import("react").JSX.Element;
-/** Quadratische Schaltfläche nur mit Icon; `title` dient zugleich als aria-label. */
-export declare function IconButton({ name, onClick, title, size, active, disabled, tone, }: {
-    name: IconName;
+/**
+ * Quadratische Schaltfläche nur mit Icon; `title` dient zugleich als aria-label.
+ * Icon per Handoff-Name (`name`) oder direkt als lucide-Icon (`icon`).
+ */
+export declare function IconButton({ name, icon, onClick, title, size, active, disabled, tone, }: {
+    name?: IconName;
+    icon?: LucideIcon;
     onClick?: () => void;
     title?: string;
     size?: number;
@@ -81,6 +86,16 @@ export declare function TextInput({ value, onChange, placeholder, type, mono, on
     style?: CSSProperties;
     inputRef?: Ref<HTMLInputElement>;
 }): import("react").JSX.Element;
+/** Mehrzeiliges Textfeld. Mit `autosize` wächst es mit dem Inhalt (ab `minRows` Zeilen). */
+export declare function TextArea({ value, onChange, placeholder, minRows, autosize, mono, style, }: {
+    value: string;
+    onChange: (value: string) => void;
+    placeholder?: string;
+    minRows?: number;
+    autosize?: boolean;
+    mono?: boolean;
+    style?: CSSProperties;
+}): import("react").JSX.Element;
 /** Zahlenfeld; Werte außerhalb von min/max werden begrenzt. */
 export declare function NumberInput({ value, onChange, min, max, step, style, }: {
     value: number;
@@ -106,14 +121,18 @@ export declare function Toggle({ checked, onChange, label, disabled, }: {
     label: string;
     disabled?: boolean;
 }): import("react").JSX.Element;
-/** Kontrollkästchen, optional mit Farbfeld (`swatch`) und Anzahl rechts. */
-export declare function Checkbox({ checked, onChange, label, swatch, count, disabled, }: {
+/**
+ * Kontrollkästchen, optional mit Farbfeld (`swatch`) und Anzahl rechts. Bei mehrzeiligen
+ * Beschriftungen `align="start"`: das Kästchen steht dann an der ersten Zeile.
+ */
+export declare function Checkbox({ checked, onChange, label, swatch, count, disabled, align, }: {
     checked: boolean;
     onChange: (v: boolean) => void;
     label: ReactNode;
     swatch?: string;
     count?: ReactNode;
     disabled?: boolean;
+    align?: 'center' | 'start';
 }): import("react").JSX.Element;
 export declare function RangeSlider({ value, min, max, step, onChange, label, marks, }: {
     value: number;

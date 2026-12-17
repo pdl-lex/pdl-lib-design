@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { type CSSProperties, type ReactNode } from 'react';
 export interface SparkDatum {
     name: string;
     count: number;
@@ -46,4 +46,16 @@ export declare function Segmented<T extends string>({ options, value, onChange, 
 /** Tastenkürzel-Badge; Beschriftung passend zum System mit `kc()`. */
 export declare function Kbd({ children }: {
     children: ReactNode;
+}): import("react").JSX.Element;
+/** Gestapelter Balken aus Abschnitten (Werte in Prozent der ganzen Breite). */
+export declare function Progress({ sections, height, radius, track, style, }: {
+    sections: {
+        value: number;
+        color: string;
+        label?: string;
+    }[];
+    height?: number;
+    radius?: number;
+    track?: string;
+    style?: CSSProperties;
 }): import("react").JSX.Element;

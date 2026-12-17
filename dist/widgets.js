@@ -81,3 +81,10 @@ const kbdStyle = {
 export function Kbd({ children }) {
     return _jsx("span", { style: kbdStyle, children: children });
 }
+/** Gestapelter Balken aus Abschnitten (Werte in Prozent der ganzen Breite). */
+export function Progress({ sections, height = 4, radius = 2, track = 'var(--lt-bg-2)', style, }) {
+    return (_jsx("div", { style: {
+            display: 'flex', height, background: track, borderRadius: radius, overflow: 'hidden',
+            width: '100%', ...style,
+        }, children: sections.map((s, i) => (_jsx("div", { title: s.label, style: { width: `${Math.min(100, Math.max(0, s.value))}%`, background: s.color, height: '100%' } }, i))) }));
+}
