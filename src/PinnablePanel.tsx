@@ -27,7 +27,7 @@ export type PanelSide = 'left' | 'right' | 'bottom'
 
 export function PinnablePanel({
   pinned, side = 'left', size, collapsedSize = 56, gridArea, as = 'aside',
-  collapsedLabel, style, innerStyle, className, children,
+  collapsedLabel, style, innerStyle, className, 'aria-label': ariaLabel, children,
 }: {
   pinned: boolean
   /** Wo das Panel steht; bestimmt Richtung des Overlays und die Trennlinie. */
@@ -43,6 +43,8 @@ export function PinnablePanel({
   style?: CSSProperties
   innerStyle?: CSSProperties
   className?: string
+  /** Beschriftung für Hilfstechnik, z. B. „Werkzeuge“ an der Rail. */
+  'aria-label'?: string
   children: (expanded: boolean) => ReactNode
 }) {
   const [hovered, setHovered] = useState(false)
@@ -66,6 +68,7 @@ export function PinnablePanel({
   return (
     <Tag
       className={className}
+      aria-label={ariaLabel}
       onMouseEnter={pinned ? undefined : enter}
       onMouseLeave={pinned ? undefined : leave}
       style={{ gridArea, position: 'relative', minWidth: 0, minHeight: 0, ...edge, ...style }}

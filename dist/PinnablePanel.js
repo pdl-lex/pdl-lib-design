@@ -26,7 +26,7 @@ export function usePinned(key, initial = true) {
     const toggle = useCallback(() => setPinned((v) => !v), []);
     return [pinned, toggle, setPinned];
 }
-export function PinnablePanel({ pinned, side = 'left', size, collapsedSize = 56, gridArea, as = 'aside', collapsedLabel, style, innerStyle, className, children, }) {
+export function PinnablePanel({ pinned, side = 'left', size, collapsedSize = 56, gridArea, as = 'aside', collapsedLabel, style, innerStyle, className, 'aria-label': ariaLabel, children, }) {
     const [hovered, setHovered] = useState(false);
     const timer = useRef(undefined);
     const expanded = pinned || hovered;
@@ -43,7 +43,7 @@ export function PinnablePanel({ pinned, side = 'left', size, collapsedSize = 56,
         : side === 'right' ? { borderLeft: border } : { borderBottom: border };
     const extent = pinned ? '100%' : overlay ? size : collapsedSize;
     const Tag = as;
-    return (_jsx(Tag, { className: className, onMouseEnter: pinned ? undefined : enter, onMouseLeave: pinned ? undefined : leave, style: { gridArea, position: 'relative', minWidth: 0, minHeight: 0, ...edge, ...style }, children: _jsx("div", { style: {
+    return (_jsx(Tag, { className: className, "aria-label": ariaLabel, onMouseEnter: pinned ? undefined : enter, onMouseLeave: pinned ? undefined : leave, style: { gridArea, position: 'relative', minWidth: 0, minHeight: 0, ...edge, ...style }, children: _jsx("div", { style: {
                 position: overlay ? 'absolute' : 'relative',
                 top: 0, zIndex: overlay ? 60 : undefined,
                 ...(side === 'right' ? { right: 0 } : { left: 0 }),

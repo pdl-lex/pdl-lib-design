@@ -2,7 +2,7 @@ import { type CSSProperties, type ReactNode } from 'react';
 /** Gemerkter Pin-Zustand (localStorage), Standard: angepinnt. */
 export declare function usePinned(key: string, initial?: boolean): [boolean, () => void, (v: boolean) => void];
 export type PanelSide = 'left' | 'right' | 'bottom';
-export declare function PinnablePanel({ pinned, side, size, collapsedSize, gridArea, as, collapsedLabel, style, innerStyle, className, children, }: {
+export declare function PinnablePanel({ pinned, side, size, collapsedSize, gridArea, as, collapsedLabel, style, innerStyle, className, 'aria-label': ariaLabel, children, }: {
     pinned: boolean;
     /** Wo das Panel steht; bestimmt Richtung des Overlays und die Trennlinie. */
     side?: PanelSide;
@@ -17,5 +17,7 @@ export declare function PinnablePanel({ pinned, side, size, collapsedSize, gridA
     style?: CSSProperties;
     innerStyle?: CSSProperties;
     className?: string;
+    /** Beschriftung für Hilfstechnik, z. B. „Werkzeuge“ an der Rail. */
+    'aria-label'?: string;
     children: (expanded: boolean) => ReactNode;
 }): import("react").JSX.Element;

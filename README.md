@@ -13,7 +13,7 @@ Die Konventionen gehen den Handoffs vor. Wenn sich in einem Tool eine Konvention
 
 | Weitere Ordner | Inhalt |
 |---|---|
-| [`src/`](src/) | Quellcode des Pakets: `Icon`, `ICONS`, `Logo`, `useIsMobile`, `kc()` |
+| [`src/`](src/) | Quellcode des Pakets: `Icon`, `ICONS`, `Logo`, `useIsMobile`, `kc()`, `PinnablePanel`, Komponenten (`ui.tsx`, `widgets.tsx`) |
 | [`css/`](css/) | `tokens.css` (maßgebliche Fassung), `fonts.css` (erzeugt) |
 | [`dist/`](dist/) | gebautes Paket (`.js`, `.d.ts`), eingecheckt |
 | [`assets/`](assets/) | `lexoterm_logo.svg`, `favicon.ico`: in `public/` jedes Tools |
@@ -49,6 +49,16 @@ import { Icon, Logo, useIsMobile, kc } from '@pdl-lex/design'
 <Icon name="search" />                // Handoff-Name → lucide
 <Icon icon={Spline} />                // lucide-Icon direkt (nur in diesem Tool)
 ```
+
+**Komponenten** (seit v0.3.0, zusammengeführt aus dictgraph, stopword und sgpredict):
+- `widgets.tsx`: `Sparkbars`, `HBar`, `Diff`, `Segmented`, `Kbd`
+- `ui.tsx`: `Card`, `Panel`, `SectionFold`, `PrimaryButton`, `GhostButton`, `IconButton`, `Field`,
+  `TextInput`, `NumberInput`, `Select`, `Toggle`, `Checkbox`, `RangeSlider`, `MonoBadge`, `Badge`,
+  `Pill`, `Callout`, `Eyebrow`, `EmptyState`, `Dialog`, `FilePicker` sowie die Stil-Objekte
+  `cardStyle` und `inputStyle`
+
+Alle Farben über `--lt-*`. Wer einen Baustein anders braucht, baut im Tool einen eigenen.
+Werkzeugspezifisches bleibt im Tool (z. B. die AG-Grid-Tabelle von sgpredict).
 
 `lexoterm_logo.svg` und `favicon.ico` gehören in `public/` des Tools (`Logo` lädt die Datei von dort,
 `index.html` das Favicon); sie liegen unter `node_modules/@pdl-lex/design/assets/`.
