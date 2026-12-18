@@ -15,6 +15,9 @@ sie hierher zurück (Dokument, Prototyp, `assets/`), damit neue Tools vom richti
 - **Kein Hinweis auf `Strg+K`** in der Statuszeile (entschieden 2026-12-17): Das Kürzel steht nur
   im Befehlsfeld im Header (§6).
 - **Keine Angaben ohne Informationswert**, z.B. „UTF-8“.
+- **Nichts bricht um** (Statuszeile, Header, Aktionsleisten unter dem Ergebnis): Einträge mit
+  `white-space: nowrap`. Wird es eng, kürzt der längste Eintrag (meist der Datenpfad) mit
+  Auslassungspunkten und zeigt den vollen Text im Tooltip.
 - Ein **Sprachkürzel** („DE“) steht nur da, wenn sich die Sprache umschalten lässt. Dann ist es klickbar.
 
 ## 2 · Versionsnummer
@@ -192,6 +195,9 @@ Gilt für die Werkzeuge mit Workbench-Layout (Header, Rail, Parameter-Spalte, Er
 - **Parameter-Spalte (Konfigurator):** verhält sich genauso. Standard: **ausgeklappt und angepinnt**.
   Pin-Knopf im Spaltenkopf; gelöst schrumpft sie auf eine schmale Leiste mit Titel und klappt beim
   Überfahren als Overlay über dem Ergebnis auf. Bei der Anordnung „unten“ gilt dasselbe in der Höhe.
+- **Hintergrund der Parameter-Spalte ist `--lt-bg-2`, auch eingeklappt:** `style={{ background:
+  'var(--lt-bg-2)' }}` am `PinnablePanel`, nicht erst an den Kindern. Die schmale Leiste setzt sich
+  so vom weißen Ergebnis ab.
 - **Beide Zustände werden gemerkt** (`localStorage`: `lt.railPinned`, `lt.panePinned`), wie Theme und
   Anordnung. Beim ersten Besuch ist beides angepinnt.
 - In der Befehlspalette (§6) gibt es dafür je einen Eintrag („Navigation anpinnen/lösen“,
@@ -234,3 +240,23 @@ Gilt für die Werkzeuge mit Workbench-Layout (Header, Rail, Parameter-Spalte, Er
   Neues Repo: Vorlage kopieren, `SERVICES` anpassen, in `tools/drift.json` eintragen.
 - Im README des Repos steht im Abschnitt zum Starten zuerst `python dev.py`, danach die einzelnen
   Befehle für alle, die die Dienste getrennt starten wollen.
+
+## 16 · Kopfzeile: `AppHeader`
+
+- **Alle Workbench-Tools nehmen `AppHeader` aus `@pdl-lex/design`** statt eines eigenen Headers
+  (seit v0.6.0). 44 px, Aufbau nach Handoff §1: links Logo, Marke („LexoTerm Tools“) und Pfad
+  (Tool / Modul / ggf. Datensatz), rechts eigene Bedienelemente der Ansicht (`tools`),
+  Befehlspalette, Anordnung, weitere Knöpfe (`actions`, z. B. Sprache), Hell/Dunkel und ganz
+  rechts Anmelden/Benutzer (`end`).
+- **Nichts bricht um, die rechte Gruppe ist immer ganz sichtbar.** Reicht der Platz nicht, kürzt
+  der Header stufenweise, bis alles passt:
+  1. Befehlspalette: „Befehl, Modul…“ → „Befehl“
+  2. Marke: „LexoTerm Tools“ → „LT Tools“
+  3. Pfad: „… / letzte Ebene“ (der volle Pfad steht im Tooltip von „…“)
+  4. letzte Ebene mit Auslassungspunkten
+  5. Befehlspalette nur noch als Lupe
+  Gemessen wird am tatsächlichen Inhalt, nicht über feste Breakpoints. Wird das Fenster breiter,
+  kommen die vollen Texte zurück. Unter 640 px gilt die Mobil-Ansicht mit eigenem Kopf.
+- **Hell/Dunkel** zeigt wie im Prototyp den aktuellen Modus (Sonne = hell), der Tooltip das Ziel.
+- Texte (Platzhalter, Titel der Anordnungs-Chips, Hell/Dunkel) über `labels`, für englische
+  Oberflächen übersetzt.

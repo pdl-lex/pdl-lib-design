@@ -1,0 +1,123 @@
+import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
+// Kopfzeile der Workbench-Werkzeuge, 44 px (Handoff §1, KONVENTIONEN §16).
+//
+// Links Logo, Marke und Pfad, rechts Ansichts-Werkzeuge des Tools, Befehlspalette, Anordnung, Zusatzknöpfe des Tools
+// (z. B. Sprache), Hell/Dunkel und ganz rechts Login. Nichts bricht um. Wird es eng, kürzt der Header
+// stufenweise (gemessen, nicht über feste Breakpoints, weil die Texte je Tool verschieden
+// lang sind):
+//   1. Platzhalter der Befehlspalette → Kurzform („Befehl“)
+//   2. Marke → Kurzform („LT Tools“)
+//   3. Pfad → „… / letzte Ebene“ (voller Pfad im Tooltip)
+//   4. letzte Ebene mit Auslassungspunkten
+//   5. Befehlspalette nur noch als Lupe (wenn das Tool viele eigene Knöpfe hat)
+// Die rechte Gruppe schrumpft nie, sie bleibt immer ganz sichtbar.
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Icon, Logo } from './icons.js';
+import { kc } from './platform.js';
+import { Kbd } from './widgets.js';
+const DEFAULT_LABELS = {
+    palette: 'Befehl, Modul…',
+    paletteShort: 'Befehl',
+    arrangement: 'Anordnung',
+    left: 'Parameter links',
+    right: 'Parameter rechts',
+    bottom: 'Parameter oben',
+    toLight: 'Heller Modus',
+    toDark: 'Dunkler Modus',
+};
+const MAX_LEVEL = 5;
+/** Quadratischer Knopf mit Rand für die rechte Gruppe (Hell/Dunkel, Abmelden …). */
+export const squareBtn = {
+    display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, padding: 0,
+    width: 28, height: 28, background: 'var(--lt-bg-1)', border: '1px solid var(--lt-line-1)',
+    borderRadius: 'var(--lt-r-sm)', color: 'var(--lt-fg-2)', cursor: 'pointer',
+};
+const nowrap = { whiteSpace: 'nowrap', flexShrink: 0 };
+const slash = _jsx("span", { "aria-hidden": true, style: { ...nowrap, color: 'var(--lt-fg-4)' }, children: "/" });
+export function AppHeader({ brand = 'LexoTerm Tools', brandShort = 'LT Tools', crumbs, onOpenPalette, tools, arrangement, onArrangement, theme, onToggleTheme, actions, end, labels, gridArea = 'head', style, }) {
+    const l = { ...DEFAULT_LABELS, ...labels };
+    const path = crumbs.filter((c) => typeof c === 'string' && c !== '');
+    const contentKey = [brand, l.palette, ...path].join('\u0000');
+    // Stufe gilt für einen bestimmten Inhalt; ändert er sich, wird von vorn gemessen.
+    const [state, setState] = useState({ key: contentKey, level: 0 });
+    const level = state.key === contentKey ? state.level : 0;
+    const ref = useRef(null);
+    // Vor dem Zeichnen: läuft der Inhalt über, eine Stufe weiter kürzen.
+    useLayoutEffect(() => {
+        const el = ref.current;
+        if (!el || level >= MAX_LEVEL)
+            return;
+        if (el.scrollWidth > el.clientWidth + 1)
+            setState({ key: contentKey, level: level + 1 });
+    });
+    // Breite ändert sich: von Stufe 0 neu messen (wird breiter, darf wieder mehr stehen).
+    useEffect(() => {
+        const el = ref.current;
+        if (!el || typeof ResizeObserver === 'undefined')
+            return;
+        let width = el.clientWidth;
+        const ro = new ResizeObserver(() => {
+            if (el.clientWidth === width)
+                return;
+            width = el.clientWidth;
+            setState({ key: contentKey, level: 0 });
+        });
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, [contentKey]);
+    const shortPalette = level >= 1;
+    const shortBrand = level >= 2;
+    const shortPath = level >= 3 && path.length > 1;
+    const ellipsis = level >= 4;
+    const iconPalette = level >= 5;
+    const shown = shortPath ? path.slice(-1) : path;
+    const dark = theme === 'dark';
+    return (_jsxs("header", { ref: ref, style: {
+            gridArea, display: 'flex', alignItems: 'center', gap: 14, minWidth: 0, overflow: 'hidden',
+            padding: '0 12px', background: 'var(--lt-bg-0)', borderBottom: '1px solid var(--lt-line-1)',
+            ...style,
+        }, children: [_jsxs("div", { style: {
+                    display: 'flex', alignItems: 'center', gap: 14, fontSize: 13,
+                    flex: ellipsis ? '1 1 0' : '0 0 auto', minWidth: 0,
+                }, children: [_jsx(Logo, { size: 18 }), _jsx("span", { title: shortBrand ? brand : undefined, style: { ...nowrap, fontWeight: 600 }, children: shortBrand ? brandShort : brand }), shortPath && (_jsxs(_Fragment, { children: [slash, _jsx("span", { title: path.slice(0, -1).join(' / '), style: { ...nowrap, color: 'var(--lt-fg-4)' }, children: "\u2026" })] })), shown.map((c, i) => {
+                        const last = i === shown.length - 1;
+                        return (_jsxs("span", { style: { display: 'contents' }, children: [slash, _jsx("span", { title: last && ellipsis ? c : undefined, style: {
+                                        whiteSpace: 'nowrap', color: last ? 'var(--lt-fg-2)' : 'var(--lt-fg-3)',
+                                        ...(last && ellipsis
+                                            ? { flex: '0 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }
+                                            : { flexShrink: 0 }),
+                                    }, children: c })] }, i));
+                    })] }), _jsx("span", { style: { flex: ellipsis ? '0 0 0' : '1 0 0' } }), _jsxs("div", { style: { display: 'flex', alignItems: 'center', gap: 14, flexShrink: 0 }, children: [tools, onOpenPalette && (iconPalette ? (_jsx("button", { type: "button", onClick: onOpenPalette, title: `${l.palette} (${kc('K')})`, "aria-label": l.palette, style: squareBtn, children: _jsx(Icon, { name: "search", size: 13 }) })) : (_jsxs("button", { type: "button", onClick: onOpenPalette, title: l.palette, style: {
+                            display: 'flex', alignItems: 'center', gap: 8, height: 28, padding: '0 10px',
+                            width: shortPalette ? undefined : 240, background: 'var(--lt-bg-1)',
+                            border: '1px solid var(--lt-line-1)', borderRadius: 'var(--lt-r-md)',
+                            color: 'var(--lt-fg-3)', fontSize: 12, cursor: 'pointer', whiteSpace: 'nowrap',
+                        }, children: [_jsx(Icon, { name: "search", size: 12 }), _jsx("span", { children: shortPalette ? l.paletteShort : l.palette }), _jsx("span", { style: { flex: 1 } }), _jsx(Kbd, { children: kc('K') })] }))), onArrangement && (_jsx("div", { role: "group", "aria-label": l.arrangement, style: {
+                            display: 'inline-flex', alignItems: 'center', gap: 1, padding: 2,
+                            border: '1px solid var(--lt-line-1)', borderRadius: 'var(--lt-r-sm)', background: 'var(--lt-bg-1)',
+                        }, children: ['left', 'right', 'bottom'].map((side) => {
+                            const active = arrangement === side;
+                            return (_jsx("button", { type: "button", onClick: () => onArrangement(side), title: l[side], "aria-label": l[side], "aria-pressed": active, style: {
+                                    display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                                    width: 22, height: 20, padding: 0, border: 'none', borderRadius: 3, cursor: 'pointer',
+                                    background: active ? 'var(--lt-bg-0)' : 'transparent',
+                                    color: active ? 'var(--lt-fg-1)' : 'var(--lt-fg-3)',
+                                    boxShadow: active ? 'var(--lt-shadow-1)' : 'none',
+                                }, children: _jsx(Icon, { name: side === 'left' ? 'panelL' : side === 'right' ? 'panelR' : 'panelT', size: 12 }) }, side));
+                        }) })), actions, _jsx("button", { type: "button", onClick: onToggleTheme, title: dark ? l.toLight : l.toDark, "aria-label": dark ? l.toLight : l.toDark, style: squareBtn, children: _jsx(Icon, { name: dark ? 'moon' : 'sun', size: 13 }) }), end] })] }));
+}
+/**
+ * Knopf mit Icon und kurzem Text für die rechte Gruppe des Headers, z. B. „Login“
+ * oder der Benutzername. Nur Icon: ein `<button>` mit `style={squareBtn}`.
+ */
+export function HeaderButton({ icon, children, onClick, title }) {
+    const s = {
+        display: 'inline-flex', alignItems: 'center', gap: 6, height: 28, padding: '0 10px',
+        background: 'var(--lt-bg-1)', border: '1px solid var(--lt-line-1)', borderRadius: 'var(--lt-r-md)',
+        fontSize: 12, color: 'var(--lt-fg-2)', whiteSpace: 'nowrap', flexShrink: 0,
+    };
+    const inner = (_jsxs(_Fragment, { children: [icon && _jsx(Icon, { name: icon, size: 12, style: { color: 'var(--lt-fg-3)' } }), children] }));
+    return onClick
+        ? _jsx("button", { type: "button", onClick: onClick, title: title, style: { ...s, cursor: 'pointer' }, children: inner })
+        : _jsx("span", { title: title, style: s, children: inner });
+}
