@@ -8,10 +8,13 @@
 //                                                   Diff zweier Tools (für Dateien ohne Vorlage)
 //
 // Zuordnung und Ausnahmen stehen in tools/drift.json. Die Repos liegen neben pdl-lib-design.
+// Vorlagen mit Eintrag in "sections" (z. B. dev.py) haben oben einen Teil je Repo: Verglichen wird
+// nur der Teil ab der Zeile, die mit der dort angegebenen Markierung beginnt.
 // Dateien mit Vorlage (templates): Jede Abweichung ohne Eintrag in "exceptions" ist ein Fehler,
 // dann endet das Skript mit Code 1. Dateien ohne Vorlage (families): Das Skript zeigt nur, welche
 // Tools dieselbe Fassung haben. Sie zählen nicht als Fehler.
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, writeFileSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { dirname, join, relative, resolve } from "node:path";
@@ -21,7 +24,7 @@ const LIB = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REPOS = resolve(LIB, "..");
 const cfg = JSON.parse(readFileSync(join(LIB, "tools", "drift.json"), "utf8"));
 
-const short = (tool) => tool.replace(/^pdl-(lt|lib|register)-/, "");
+const short = (tool) => tool.replace(/^pdl-(lt|lib|register)-|^pdl-/, "");
 const paths = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 // Textdateien ohne CR vergleichen: CRLF ist keine inhaltliche Abweichung (wird aber markiert).
 const BINARY = /\.(ico|png|woff2?)$/i;
@@ -29,7 +32,23 @@ const read = (file) => {
   const buf = readFileSync(file);
   return BINARY.test(file) ? buf : buf.toString("utf8").replaceAll("\r\n", "\n");
 };
-const hash = (file) => createHash("sha1").update(read(file)).digest("hex");
+// Bei Vorlagen mit Markierung nur den gemeinsamen Teil (ab der Markierung, sonst leer).
+const section = (id, text) => {
+  const mark = cfg.sections?.[id];
+  if (!mark || Buffer.isBuffer(text)) return text;
+  const i = text.split("\n").findIndex((l) => l.startsWith(mark));
+  return i < 0 ? "" : text.split("\n").slice(i).join("\n");
+};
+const hash = (file, id) => createHash("sha1").update(section(id, read(file))).digest("hex");
+// Für numstat/diff: bei Vorlagen mit Markierung eine Datei mit nur dem gemeinsamen Teil.
+let tmp;
+const cmpFile = (file, id) => {
+  if (!cfg.sections?.[id]) return file;
+  tmp ??= mkdtempSync(join(tmpdir(), "drift-"));
+  const out = join(tmp, relative(REPOS, file).replaceAll(/[\\/]/g, "__"));
+  writeFileSync(out, section(id, read(file)));
+  return out;
+};
 const crlf = (file) => (!BINARY.test(file) && readFileSync(file).includes("\r\n") ? " CRLF" : "");
 const lineCount = (file) => (read(file).match(/\n/g) || []).length;
 const exception = (tool, id) => cfg.exceptions.find((e) => e.tool === tool && e.file === id);
@@ -57,7 +76,7 @@ if (argv[0] === "--diff") {
   const base = other ? join(REPOS, other, paths(cfg.tools[other]?.[id])[0] ?? "")
                      : cfg.templates[id] && join(LIB, cfg.templates[id]);
   if (!base) { console.error(`„${id}“ hat keine Vorlage: zweites Tool angeben`); process.exit(2); }
-  showDiff(base, join(REPOS, tool, mine));
+  showDiff(cmpFile(base, id), cmpFile(join(REPOS, tool, mine), id));
 }
 
 // ── Übersicht ─────────────────────────────────────────────────────────────────
@@ -71,7 +90,7 @@ const problems = [];
 console.log("\nVorlagen (Abweichung ohne Ausnahme = Fehler)\n");
 for (const [id, tpl] of Object.entries(cfg.templates)) {
   const tplFile = join(LIB, tpl);
-  const ref = hash(tplFile);
+  const ref = hash(tplFile, id);
   const cells = [];
   for (const tool of tools) {
     const list = paths(cfg.tools[tool][id]);
@@ -80,9 +99,9 @@ for (const [id, tpl] of Object.entries(cfg.templates)) {
       const f = join(REPOS, tool, p);
       const label = list.length > 1 ? `${short(tool)}:${p}` : short(tool);
       if (!existsSync(f)) { cells.push(`${label} FEHLT`); problems.push(`${tool}/${p} fehlt`); continue; }
-      if (hash(f) === ref) { cells.push(`${label} ✓${crlf(f)}`); continue; }
+      if (hash(f, id) === ref) { cells.push(`${label} ✓${crlf(f)}`); continue; }
       const ex = exception(tool, id);
-      cells.push(`${label} ${ex ? "⚑" : "✗"} (${numstat(tplFile, f)})${crlf(f)}`);
+      cells.push(`${label} ${ex ? "⚑" : "✗"} (${numstat(cmpFile(tplFile, id), cmpFile(f, id))})${crlf(f)}`);
       if (!ex) problems.push(`${tool}/${p} weicht von ${tpl} ab`);
     }
   }

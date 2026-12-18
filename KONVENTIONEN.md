@@ -213,3 +213,24 @@ Gilt für die Werkzeuge mit Workbench-Layout (Header, Rail, Parameter-Spalte, Er
   `IconButton` ohne Rand; ihre Beschriftung steht im `title`. Kopfzeilen aufklappbarer Abschnitte
   (Chevron + Titel) bleiben ohne Rand. Ein Download über `<a href download>` ist eine Aktion und
   sieht deshalb aus wie ein `GhostButton`.
+
+## 15 · Lokal starten: `dev.py`
+
+- **Jedes Repo mit Oberfläche hat im Root eine `dev.py`**, die alles startet, was man zum
+  Ausprobieren braucht (meist Backend und Vite-Frontend): `python dev.py`. Strg+C beendet alle
+  Dienste. Die Ausgaben stehen mit Präfix (`[api]`, `[web]`) in einem Terminal. Der Browser öffnet
+  sich, sobald alle Ports antworten.
+- **Optionen:** `python dev.py web` startet nur die genannten Dienste, `--no-browser` öffnet keinen
+  Browser, `--setup` erzwingt `npm ci`. Ohne `--setup` läuft `npm ci` nur, wenn `node_modules`
+  fehlt oder älter als `package-lock.json` ist (nach jedem Rechnerwechsel, Nextcloud synchronisiert
+  `node_modules` nicht). Die Python-Abhängigkeiten installiert `uv run` selbst.
+- **Ist ein Port belegt**, bricht das Skript ab, statt auf einen anderen Port auszuweichen. Die
+  Werkzeuge nutzen 8000/5173 (vsv 8077/5173), die Register 8090. Gleichzeitig läuft deshalb
+  immer nur ein Werkzeug.
+- **Nur Standardbibliothek**, Python ≥ 3.9, läuft unter Linux und Windows gleich.
+- **Vorlage:** `templates/dev.py`. Je Repo angepasst wird nur die Liste `SERVICES` oben. Alles unter
+  der Markierung „Ab hier für alle Repos gleich“ wird nur in der Vorlage geändert und dann mit
+  `node tools/sync-dev.mjs` in alle Repos übertragen. `npm run check` meldet Abweichungen.
+  Neues Repo: Vorlage kopieren, `SERVICES` anpassen, in `tools/drift.json` eintragen.
+- Im README des Repos steht im Abschnitt zum Starten zuerst `python dev.py`, danach die einzelnen
+  Befehle für alle, die die Dienste getrennt starten wollen.

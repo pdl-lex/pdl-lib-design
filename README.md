@@ -17,7 +17,8 @@ Die Konventionen gehen den Handoffs vor. Wenn sich in einem Tool eine Konvention
 | [`css/`](css/) | `tokens.css` (maßgebliche Fassung), `fonts.css` (erzeugt) |
 | [`dist/`](dist/) | gebautes Paket (`.js`, `.d.ts`), eingecheckt |
 | [`assets/`](assets/) | `lexoterm_logo.svg`, `favicon.ico`: in `public/` jedes Tools |
-| [`tools/`](tools/) | `fonts-css.mjs` (erzeugt `css/fonts.css`), `check-drift.mjs` + `drift.json` (Abweichungsprüfung) |
+| [`tools/`](tools/) | `fonts-css.mjs` (erzeugt `css/fonts.css`), `check-drift.mjs` + `drift.json` (Abweichungsprüfung), `sync-dev.mjs` (überträgt `templates/dev.py`) |
+| [`templates/`](templates/) | `dev.py`: Startskript für jedes Repo, siehe [KONVENTIONEN.md](KONVENTIONEN.md) §15 |
 | [`licenses/`](licenses/) | Lizenztexte der Fremdkomponenten, siehe [THIRD_PARTY.md](THIRD_PARTY.md) |
 
 Jeder Handoff-Ordner enthält ein README mit der Beschreibung, `prototype/` mit einem HTML-Prototyp

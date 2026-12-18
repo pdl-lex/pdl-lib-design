@@ -4,7 +4,11 @@
     "tokens": "css/tokens.css",
     "icons": "src/icons.tsx",
     "logo": "assets/lexoterm_logo.svg",
-    "favicon": "assets/favicon.ico"
+    "favicon": "assets/favicon.ico",
+    "dev": "templates/dev.py"
+  },
+  "sections": {
+    "dev": "# ══ Ab hier für alle Repos gleich"
   },
   "families": {
     "fonts": "Schriften (fonts.css, erzeugt mit tools/fonts-css.mjs)",
@@ -27,7 +31,8 @@
       "favicon": "public/favicon.ico",
       "Header": "src/components/Header.tsx",
       "CommandPalette": "src/components/CommandPalette.tsx",
-      "package": "package.json"
+      "package": "package.json",
+      "dev": "dev.py"
     },
     "pdl-lt-dictconsistency": {
       "logo": [
@@ -43,7 +48,8 @@
       "Header": "frontend/src/layout/Header.tsx",
       "StatusBar": "frontend/src/layout/StatusBar.tsx",
       "CommandPalette": "frontend/src/layout/CommandPalette.tsx",
-      "package": "frontend/package.json"
+      "package": "frontend/package.json",
+      "dev": "dev.py"
     },
     "pdl-lt-dictgraph": {
       "logo": "frontend/public/lexoterm_logo.svg",
@@ -51,7 +57,8 @@
       "Header": "frontend/src/layout/Header.tsx",
       "StatusBar": "frontend/src/layout/StatusBar.tsx",
       "CommandPalette": "frontend/src/layout/CommandPalette.tsx",
-      "package": "frontend/package.json"
+      "package": "frontend/package.json",
+      "dev": "dev.py"
     },
     "pdl-lt-modelplayground": {
       "logo": [
@@ -66,7 +73,8 @@
       "Header": "frontend/src/layout/AppHeader.tsx",
       "StatusBar": "frontend/src/layout/StatusBar.tsx",
       "CommandPalette": "frontend/src/layout/CommandPalette.tsx",
-      "package": "frontend/package.json"
+      "package": "frontend/package.json",
+      "dev": "dev.py"
     },
     "pdl-lt-ocrpipeline": {
       "logo": "frontend/public/lexoterm_logo.svg",
@@ -76,7 +84,8 @@
       "Header": "frontend/src/layout/AppHeader.tsx",
       "StatusBar": "frontend/src/layout/StatusBar.tsx",
       "CommandPalette": "frontend/src/layout/CommandPalette.tsx",
-      "package": "frontend/package.json"
+      "package": "frontend/package.json",
+      "dev": "dev.py"
     },
     "pdl-lt-sgpredict": {
       "logo": [
@@ -90,7 +99,8 @@
       "Header": "frontend/src/layout/Header.tsx",
       "StatusBar": "frontend/src/layout/StatusBar.tsx",
       "CommandPalette": "frontend/src/layout/CommandPalette.tsx",
-      "package": "frontend/package.json"
+      "package": "frontend/package.json",
+      "dev": "dev.py"
     },
     "pdl-lt-stopword": {
       "logo": "public/lexoterm_logo.svg",
@@ -98,7 +108,8 @@
       "Header": "src/layout/Header.tsx",
       "StatusBar": "src/layout/StatusBar.tsx",
       "CommandPalette": "src/layout/CommandPalette.tsx",
-      "package": "package.json"
+      "package": "package.json",
+      "dev": "dev.py"
     },
     "pdl-lt-vsv": {
       "logo": "frontend/public/lexoterm_logo.svg",
@@ -106,7 +117,17 @@
       "Header": "frontend/src/ui/Header.tsx",
       "StatusBar": "frontend/src/ui/StatusBar.tsx",
       "CommandPalette": "frontend/src/ui/CommandPalette.tsx",
-      "package": "frontend/package.json"
+      "package": "frontend/package.json",
+      "dev": "dev.py"
+    },
+    "pdl-register-bwbhistofinder": {
+      "dev": "dev.py"
+    },
+    "pdl-register-fischer": {
+      "dev": "dev.py"
+    },
+    "pdl-registerfunktionen": {
+      "dev": "dev.py"
     }
   },
   "exceptions": []
