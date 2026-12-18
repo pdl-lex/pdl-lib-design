@@ -61,6 +61,7 @@ export declare const ICONS: {
     shield: LucideIcon;
     info: LucideIcon;
     warn: LucideIcon;
+    language: LucideIcon;
 };
 export type IconName = keyof typeof ICONS;
 export declare function Icon({ name, icon, size, stroke, strokeWidth, style, className, onClick, }: {

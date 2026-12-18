@@ -19,6 +19,10 @@ sie hierher zurück (Dokument, Prototyp, `assets/`), damit neue Tools vom richti
   `white-space: nowrap`. Wird es eng, kürzt der längste Eintrag (meist der Datenpfad) mit
   Auslassungspunkten und zeigt den vollen Text im Tooltip.
 - Ein **Sprachkürzel** („DE“) steht nur da, wenn sich die Sprache umschalten lässt. Dann ist es klickbar.
+- **Gerüst aus dem Paket** (seit v0.7.0): `StatusBar` (32 px, `version`, rechte Gruppe `end`) mit
+  `StatusItem` (`tone` = `ok`/`warn`/`err`/`off` für den Punkt, `label` für den gedämpften Schlüssel,
+  `shrink` für den Eintrag, der kürzen darf, `onClick` macht ihn zum Knopf). Die Tools liefern nur
+  die Einträge. Die Mobil-Ansicht nimmt dasselbe Gerüst mit `height={34}`.
 
 ## 2 · Versionsnummer
 
@@ -113,8 +117,16 @@ lucide-Icons (weitere stehen in `src/icons.tsx`, z.B. `warn` → `triangle-alert
 - Sie ist vollständig per Tastatur bedienbar: `↑`/`↓` wählen aus, `↵` führt aus.
 - Das Badge im Header zeigt das Kürzel passend zum Betriebssystem und öffnet die Palette per Klick.
   Das ist der einzige sichtbare Hinweis auf `Strg+K` (nicht in der Statuszeile, §1).
-- Vorlagen: `pdl-lt-dictgraph/frontend/src/layout/CommandPalette.tsx` (React mit `design/`),
-  `pdl-lt-vsv/frontend/src/ui/CommandPalette.tsx` (CSS-Klassen statt Inline-Styles).
+- **Gerüst aus dem Paket** (seit v0.7.0): `CommandPalette` nach dem Prototyp (580 px, mittig oben,
+  Gruppenköpfe in Mono-Versalien, aktiver Eintrag `--lt-bg-2` mit `↵`, Fußzeile mit Tastenlegende).
+  Das Tool übergibt nur `commands` (`group`, `label`, `icon`, optional `hint` und `keywords`, `run`).
+  Die Palette gruppiert, filtert, hält den markierten Eintrag in Sicht und schließt sich nach dem
+  Ausführen selbst; `run` ruft kein `onClose` auf. Texte über `labels` (für englische Oberflächen).
+- **Einheitliche Einträge für die Ansicht:** `workbenchCommands()` liefert Anordnung
+  („Parameter links/rechts/oben“, die aktuelle mit ✓), „Navigation anheften/lösen“,
+  „Parameter anheften/lösen“ und „Heller/Dunkler Modus“, in der Gruppe „Ansicht“. Gleiche
+  Texte wie im `AppHeader` (§16). Hauptaktionen tragen ihr Tastenkürzel als `hint` (`kc('↵')`).
+- `usePaletteHotkey(toggle)` bindet `Strg+K`/`⌘K`, für Tools ohne eigene Tastaturbehandlung.
 
 ## 7 · Gespeicherte Daten und Datenschutz
 
@@ -168,8 +180,9 @@ Jedes Werkzeug hat eine Info-Seite mit demselben Aufbau:
   (`https://github.com/pdl-lex/pdl-lib-design/archive/refs/tags/vX.Y.Z.tar.gz`, nicht `github:…`). Umfang: `tokens.css`, `fonts.css`, `Icon`/`ICONS`/`Logo`,
   `useIsMobile`, `kc()`/`IS_MAC`, Logo und Favicon unter `assets/`. Nutzung siehe [README](README.md).
   Abweichungen bleiben möglich: eine eigene `tokens.local.css` nach `tokens.css`, die einzelne
-  Variablen überschreibt; Icons nur für ein Tool über `<Icon icon={…} />`. Header, StatusBar,
-  CommandPalette, widgets und ui sind noch je Tool kopiert (Gerüste folgen, wenn sie angeglichen sind).
+  Variablen überschreibt; Icons nur für ein Tool über `<Icon icon={…} />`. Komponenten (`ui`, `widgets`, `overlay`),
+  Kopfzeile (`AppHeader`, §16), Befehlspalette (§6) und Statuszeile (§1) kommen aus dem Paket;
+  im Tool bleiben nur dessen Inhalte (Befehle, Einträge).
 - **Abweichungen prüfen:** `node tools/check-drift.mjs` zeigt, wo die Kopien in den Tools von
   den Vorlagen abweichen und welche Tools bei Dateien ohne Vorlage (widgets, ui, StatusBar …)
   dieselbe Fassung haben. Die Zuordnung steht in `tools/drift.json`, gewollte Abweichungen
@@ -204,8 +217,8 @@ Gilt für die Werkzeuge mit Workbench-Layout (Header, Rail, Parameter-Spalte, Er
   Das Präfix je Tool (§7) ist nötig, weil sich Tools auf demselben Host (lokal alle auf
   `localhost:5173`) den Speicher teilen: Mit gemeinsamen Schlüsseln (`lt.*`, bis 2026-12-18) startete
   ein Tool mit der Einstellung, die man zuletzt in einem anderen gewählt hatte.
-- In der Befehlspalette (§6) gibt es dafür je einen Eintrag („Navigation anpinnen/lösen“,
-  „Parameter anpinnen/lösen“).
+- In der Befehlspalette (§6) gibt es dafür je einen Eintrag („Navigation anheften/lösen“,
+  „Parameter anheften/lösen“, über `workbenchCommands()`).
 
 ## 14 · Schaltflächen und Verweise
 

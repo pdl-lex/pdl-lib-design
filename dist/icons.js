@@ -1,5 +1,5 @@
 import { jsx as _jsx } from "react/jsx-runtime";
-import { ArrowRight, ArrowRightLeft, BookOpen, Brain, ChartBarDecreasing, ChartColumn, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Cloud, CodeXml, Command, Database, Diamond, Dot, Download, Eye, File, FlaskConical, Folder, Funnel, Grid3x3, House, ImageIcon, Info, Layers, LayoutGrid, List, LogOut, Menu, Moon, Orbit, PanelBottom, PanelLeft, PanelRight, PanelTop, Pause, Pin, Play, Plus, RefreshCw, RotateCcw, Search, Settings, ShieldCheck, Shuffle, Sparkle, Sun, Table, Target, Trash2, TrendingUp, TriangleAlert, Type, Upload, User, X, Zap, } from 'lucide-react';
+import { ArrowRight, ArrowRightLeft, BookOpen, Brain, ChartBarDecreasing, ChartColumn, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Cloud, CodeXml, Command, Database, Diamond, Dot, Download, Eye, File, FlaskConical, Folder, Funnel, Grid3x3, House, ImageIcon, Info, Languages, Layers, LayoutGrid, List, LogOut, Menu, Moon, Orbit, PanelBottom, PanelLeft, PanelRight, PanelTop, Pause, Pin, Play, Plus, RefreshCw, RotateCcw, Search, Settings, ShieldCheck, Shuffle, Sparkle, Sun, Table, Target, Trash2, TrendingUp, TriangleAlert, Type, Upload, User, X, Zap, } from 'lucide-react';
 export const ICONS = {
     search: Search,
     chevron: ChevronRight, // chevron-right
@@ -61,6 +61,7 @@ export const ICONS = {
     shield: ShieldCheck, // shield-check
     info: Info,
     warn: TriangleAlert, // triangle-alert
+    language: Languages, // languages
 };
 export function Icon({ name, icon, size = 14, stroke = 'currentColor', strokeWidth = 2, style, className, onClick, }) {
     const C = icon ?? (name ? ICONS[name] : null);

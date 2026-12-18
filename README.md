@@ -13,7 +13,7 @@ Die Konventionen gehen den Handoffs vor. Wenn sich in einem Tool eine Konvention
 
 | Weitere Ordner | Inhalt |
 |---|---|
-| [`src/`](src/) | Quellcode des Pakets: `Icon`, `ICONS`, `Logo`, `useIsMobile`, `kc()`, `PinnablePanel`, `AppHeader`, Komponenten (`ui.tsx`, `widgets.tsx`) |
+| [`src/`](src/) | Quellcode des Pakets: `Icon`, `ICONS`, `Logo`, `useIsMobile`, `kc()`, `PinnablePanel`, `AppHeader`, `CommandPalette`, `StatusBar`, Komponenten (`ui.tsx`, `widgets.tsx`) |
 | [`css/`](css/) | `tokens.css` (maßgebliche Fassung), `fonts.css` (erzeugt) |
 | [`dist/`](dist/) | gebautes Paket (`.js`, `.d.ts`), eingecheckt |
 | [`assets/`](assets/) | `lexoterm_logo.svg`, `favicon.ico`: in `public/` jedes Tools |
@@ -64,6 +64,9 @@ import { Icon, Logo, useIsMobile, kc } from '@pdl-lex/design'
   `Toggle hint`, `Segmented` mit Zahlenwerten und `title` je Option
 - seit v0.6.0: `AppHeader` (gemeinsame Kopfzeile, kürzt bei Platzmangel selbst, KONVENTIONEN §16)
   mit `HeaderButton` und dem Stil `squareBtn` für Knöpfe in der rechten Gruppe
+- seit v0.7.0: `CommandPalette` mit `workbenchCommands()` (einheitliche Einträge für Anordnung,
+  Anheften, Hell/Dunkel) und `usePaletteHotkey()` (KONVENTIONEN §6); `StatusBar` mit `StatusItem`
+  und `StatusDot` (KONVENTIONEN §1); Icon `language` (Sprachwechsel)
 
 Schaltflächen und Verweise: was eine Aktion auslöst, ist ein Button mit Rand und Hintergrund,
 blaue Textlinks nur für Navigation — siehe [KONVENTIONEN.md](KONVENTIONEN.md) §14.

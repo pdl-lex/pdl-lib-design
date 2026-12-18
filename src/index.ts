@@ -4,6 +4,11 @@ export { Icon, Logo, ICONS, type IconName } from './icons.js'
 export { useIsMobile } from './useIsMobile.js'
 export { IS_MAC, kc } from './platform.js'
 export { AppHeader, HeaderButton, squareBtn, type AppHeaderLabels } from './AppHeader.js'
+export {
+  CommandPalette, usePaletteHotkey, workbenchCommands,
+  type PaletteCommand, type CommandPaletteLabels, type WorkbenchCommandLabels,
+} from './CommandPalette.js'
+export { StatusBar, StatusItem, StatusDot, type StatusTone } from './StatusBar.js'
 export { PinnablePanel, usePinned, type PanelSide } from './PinnablePanel.js'
 export { Sparkbars, HBar, Progress, Diff, Segmented, Kbd, type SparkDatum, type SegmentedOption } from './widgets.js'
 export {
