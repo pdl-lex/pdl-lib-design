@@ -6,7 +6,7 @@ import { jsx as _jsx } from "react/jsx-runtime";
 // bestimmt das Tool: `children(expanded)` bekommt mit, ob gerade aufgeklappt ist.
 // Die Spaltenbreite im Grid setzt das Tool selbst: `pinned ? size : collapsedSize`.
 import { useCallback, useEffect, useRef, useState } from 'react';
-/** Gemerkter Pin-Zustand (localStorage), Standard: angepinnt. */
+/** Gemerkter Pin-Zustand (localStorage), Standard: angepinnt. Schlüssel mit Tool-Präfix, z. B. `dictgraph.panePinned` (KONVENTIONEN §7). */
 export function usePinned(key, initial = true) {
     const [pinned, setPinned] = useState(() => {
         try {

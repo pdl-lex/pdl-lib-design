@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactNode } from 'react';
-/** Gemerkter Pin-Zustand (localStorage), Standard: angepinnt. */
+/** Gemerkter Pin-Zustand (localStorage), Standard: angepinnt. Schlüssel mit Tool-Präfix, z. B. `dictgraph.panePinned` (KONVENTIONEN §7). */
 export declare function usePinned(key: string, initial?: boolean): [boolean, () => void, (v: boolean) => void];
 export type PanelSide = 'left' | 'right' | 'bottom';
 export declare function PinnablePanel({ pinned, side, size, collapsedSize, gridArea, as, collapsedLabel, style, innerStyle, className, 'aria-label': ariaLabel, children, }: {

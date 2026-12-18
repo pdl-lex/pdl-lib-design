@@ -63,7 +63,15 @@ export function AppHeader({ brand = 'LexoTerm Tools', brandShort = 'LT Tools', c
             setState({ key: contentKey, level: 0 });
         });
         ro.observe(el);
-        return () => ro.disconnect();
+        // Webfonts laden nach dem ersten Messen und machen die Texte breiter:
+        // danach von vorn messen, sonst läuft der Header trotz Kürzung über.
+        const fonts = typeof document !== 'undefined' ? document.fonts : undefined;
+        let alive = true;
+        const remeasure = () => { if (alive)
+            setState({ key: contentKey, level: 0 }); };
+        fonts?.ready.then(remeasure).catch(() => undefined);
+        fonts?.addEventListener('loadingdone', remeasure);
+        return () => { alive = false; ro.disconnect(); fonts?.removeEventListener('loadingdone', remeasure); };
     }, [contentKey]);
     const shortPalette = level >= 1;
     const shortBrand = level >= 2;
@@ -89,7 +97,7 @@ export function AppHeader({ brand = 'LexoTerm Tools', brandShort = 'LT Tools', c
                                     }, children: c })] }, i));
                     })] }), _jsx("span", { style: { flex: ellipsis ? '0 0 0' : '1 0 0' } }), _jsxs("div", { style: { display: 'flex', alignItems: 'center', gap: 14, flexShrink: 0 }, children: [tools, onOpenPalette && (iconPalette ? (_jsx("button", { type: "button", onClick: onOpenPalette, title: `${l.palette} (${kc('K')})`, "aria-label": l.palette, style: squareBtn, children: _jsx(Icon, { name: "search", size: 13 }) })) : (_jsxs("button", { type: "button", onClick: onOpenPalette, title: l.palette, style: {
                             display: 'flex', alignItems: 'center', gap: 8, height: 28, padding: '0 10px',
-                            width: shortPalette ? undefined : 240, background: 'var(--lt-bg-1)',
+                            minWidth: shortPalette ? undefined : 240, background: 'var(--lt-bg-1)',
                             border: '1px solid var(--lt-line-1)', borderRadius: 'var(--lt-r-md)',
                             color: 'var(--lt-fg-3)', fontSize: 12, cursor: 'pointer', whiteSpace: 'nowrap',
                         }, children: [_jsx(Icon, { name: "search", size: 12 }), _jsx("span", { children: shortPalette ? l.paletteShort : l.palette }), _jsx("span", { style: { flex: 1 } }), _jsx(Kbd, { children: kc('K') })] }))), onArrangement && (_jsx("div", { role: "group", "aria-label": l.arrangement, style: {

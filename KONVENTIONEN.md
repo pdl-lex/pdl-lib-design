@@ -119,7 +119,8 @@ lucide-Icons (weitere stehen in `src/icons.tsx`, z.B. `warn` → `triangle-alert
 ## 7 · Gespeicherte Daten und Datenschutz
 
 - Im Browser werden nur Einstellungen gespeichert (`localStorage`), z.B. Theme, Anordnung und
-  Sprache. Die Schlüssel tragen ein Präfix pro Werkzeug (`<tool>.theme`).
+  Sprache. Die Schlüssel tragen ein Präfix pro Werkzeug (`<tool>.theme`, Kurzname wie im
+  Repo-Namen: `dictgraph.theme`), nie ein gemeinsames wie `lt.theme` (siehe §13).
 - Jedes Werkzeug, das Cookies (z.B. ein Session-Cookie beim Login) oder `localStorage` nutzt,
   nennt das im Datenschutzhinweis auf der Info-Seite.
 
@@ -198,8 +199,11 @@ Gilt für die Werkzeuge mit Workbench-Layout (Header, Rail, Parameter-Spalte, Er
 - **Hintergrund der Parameter-Spalte ist `--lt-bg-2`, auch eingeklappt:** `style={{ background:
   'var(--lt-bg-2)' }}` am `PinnablePanel`, nicht erst an den Kindern. Die schmale Leiste setzt sich
   so vom weißen Ergebnis ab.
-- **Beide Zustände werden gemerkt** (`localStorage`: `lt.railPinned`, `lt.panePinned`), wie Theme und
-  Anordnung. Beim ersten Besuch ist beides angepinnt.
+- **Beide Zustände werden gemerkt** (`localStorage`: `<tool>.railPinned`, `<tool>.panePinned`), wie
+  Theme und Anordnung (`<tool>.theme`, `<tool>.layout`). Beim ersten Besuch ist beides angepinnt.
+  Das Präfix je Tool (§7) ist nötig, weil sich Tools auf demselben Host (lokal alle auf
+  `localhost:5173`) den Speicher teilen: Mit gemeinsamen Schlüsseln (`lt.*`, bis 2026-12-18) startete
+  ein Tool mit der Einstellung, die man zuletzt in einem anderen gewählt hatte.
 - In der Befehlspalette (§6) gibt es dafür je einen Eintrag („Navigation anpinnen/lösen“,
   „Parameter anpinnen/lösen“).
 

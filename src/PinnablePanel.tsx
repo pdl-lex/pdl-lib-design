@@ -6,7 +6,7 @@
 // Die Spaltenbreite im Grid setzt das Tool selbst: `pinned ? size : collapsedSize`.
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
-/** Gemerkter Pin-Zustand (localStorage), Standard: angepinnt. */
+/** Gemerkter Pin-Zustand (localStorage), Standard: angepinnt. Schlüssel mit Tool-Präfix, z. B. `dictgraph.panePinned` (KONVENTIONEN §7). */
 export function usePinned(key: string, initial = true): [boolean, () => void, (v: boolean) => void] {
   const [pinned, setPinned] = useState<boolean>(() => {
     try {
