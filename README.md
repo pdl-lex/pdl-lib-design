@@ -67,6 +67,8 @@ import { Icon, Logo, useIsMobile, kc } from '@pdl-lex/design'
 - seit v0.7.0: `CommandPalette` mit `workbenchCommands()` (einheitliche Einträge für Anordnung,
   Anheften, Hell/Dunkel) und `usePaletteHotkey()` (KONVENTIONEN §6); `StatusBar` mit `StatusItem`
   und `StatusDot` (KONVENTIONEN §1); Icon `language` (Sprachwechsel)
+- seit v0.7.1: `<Menu header>` in der Höhe der Kopfzeilen-Knöpfe; Befehlspalette steht in der rechten
+  Gruppe des `AppHeader` immer zuerst
 
 Schaltflächen und Verweise: was eine Aktion auslöst, ist ein Button mit Rand und Hintergrund,
 blaue Textlinks nur für Navigation — siehe [KONVENTIONEN.md](KONVENTIONEN.md) §14.

@@ -15,13 +15,15 @@ export declare function Tooltip({ label, position, openDelay, children, }: {
  * Aufklappmenü an einer Schaltfläche. Inhalt aus `MenuItem`, `MenuLabel`, `MenuDivider`.
  * Schließt bei Klick auf einen Eintrag, Klick daneben und Esc.
  */
-export declare function Menu({ label, width, align, title, children, }: {
+export declare function Menu({ label, width, align, title, header, children, }: {
     /** Beschriftung der auslösenden Schaltfläche. */
     label: ReactNode;
     width?: number;
     /** Bündig an der linken (`start`) oder rechten (`end`) Kante der Schaltfläche. */
     align?: 'start' | 'end';
     title?: string;
+    /** In der Kopfzeile: Schaltfläche in Höhe und Aussehen eines `HeaderButton`. */
+    header?: boolean;
     children: ReactNode;
 }): import("react").JSX.Element;
 export declare function MenuItem({ children, onClick, disabled, active, tone, }: {

@@ -3,7 +3,7 @@
 export { Icon, Logo, ICONS } from './icons.js';
 export { useIsMobile } from './useIsMobile.js';
 export { IS_MAC, kc } from './platform.js';
-export { AppHeader, HeaderButton, squareBtn } from './AppHeader.js';
+export { AppHeader, HeaderButton, headerBtn, squareBtn } from './AppHeader.js';
 export { CommandPalette, usePaletteHotkey, workbenchCommands, } from './CommandPalette.js';
 export { StatusBar, StatusItem, StatusDot } from './StatusBar.js';
 export { PinnablePanel, usePinned } from './PinnablePanel.js';

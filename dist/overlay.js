@@ -6,6 +6,7 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 // (z. B. in Rail oder Kopfzeile). Ein Vorfahr mit `transform` würde das brechen; in den
 // Gerüsten der Tools kommt keiner vor.
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, } from 'react';
+import { headerBtn } from './AppHeader.js';
 import { GhostButton, IconButton } from './ui.js';
 /**
  * Kurzer Hinweistext beim Überfahren oder Fokussieren. Das Kind muss ein Element sein,
@@ -45,7 +46,7 @@ const MenuClose = createContext(() => { });
  * Aufklappmenü an einer Schaltfläche. Inhalt aus `MenuItem`, `MenuLabel`, `MenuDivider`.
  * Schließt bei Klick auf einen Eintrag, Klick daneben und Esc.
  */
-export function Menu({ label, width = 220, align = 'end', title, children, }) {
+export function Menu({ label, width = 220, align = 'end', title, header = false, children, }) {
     const wrap = useRef(null);
     const [at, setAt] = useState(null);
     const close = useCallback(() => setAt(null), []);
@@ -81,7 +82,7 @@ export function Menu({ label, width = 220, align = 'end', title, children, }) {
             window.removeEventListener('resize', onResize);
         };
     }, [at, close]);
-    return (_jsxs("span", { ref: wrap, style: { display: 'inline-flex' }, children: [_jsx(GhostButton, { onClick: toggle, title: title, active: !!at, children: label }), at && (_jsx(MenuClose.Provider, { value: close, children: _jsx("div", { role: "menu", style: {
+    return (_jsxs("span", { ref: wrap, style: { display: 'inline-flex' }, children: [header ? (_jsx("button", { type: "button", onClick: toggle, title: title, "aria-haspopup": "menu", "aria-expanded": !!at, style: { ...headerBtn, cursor: 'pointer', ...(at ? { background: 'var(--lt-bg-2)' } : null) }, children: label })) : (_jsx(GhostButton, { onClick: toggle, title: title, active: !!at, children: label })), at && (_jsx(MenuClose.Provider, { value: close, children: _jsx("div", { role: "menu", style: {
                         position: 'fixed', zIndex: 300, ...at, width,
                         background: 'var(--lt-bg-0)', border: '1px solid var(--lt-line-2)',
                         borderRadius: 'var(--lt-r-md)', boxShadow: 'var(--lt-shadow-pop)',

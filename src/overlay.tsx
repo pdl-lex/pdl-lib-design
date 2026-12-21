@@ -8,6 +8,7 @@ import {
   createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState,
   type CSSProperties, type ReactElement, type ReactNode,
 } from 'react'
+import { headerBtn } from './AppHeader.js'
 import { GhostButton, IconButton } from './ui.js'
 
 // ── Tooltip ─────────────────────────────────────────────────────────────────
@@ -71,7 +72,7 @@ const MenuClose = createContext<() => void>(() => {})
  * Schließt bei Klick auf einen Eintrag, Klick daneben und Esc.
  */
 export function Menu({
-  label, width = 220, align = 'end', title, children,
+  label, width = 220, align = 'end', title, header = false, children,
 }: {
   /** Beschriftung der auslösenden Schaltfläche. */
   label: ReactNode
@@ -79,6 +80,8 @@ export function Menu({
   /** Bündig an der linken (`start`) oder rechten (`end`) Kante der Schaltfläche. */
   align?: 'start' | 'end'
   title?: string
+  /** In der Kopfzeile: Schaltfläche in Höhe und Aussehen eines `HeaderButton`. */
+  header?: boolean
   children: ReactNode
 }) {
   const wrap = useRef<HTMLSpanElement | null>(null)
@@ -112,7 +115,14 @@ export function Menu({
 
   return (
     <span ref={wrap} style={{ display: 'inline-flex' }}>
-      <GhostButton onClick={toggle} title={title} active={!!at}>{label}</GhostButton>
+      {header ? (
+        <button type="button" onClick={toggle} title={title} aria-haspopup="menu" aria-expanded={!!at}
+          style={{ ...headerBtn, cursor: 'pointer', ...(at ? { background: 'var(--lt-bg-2)' } : null) }}>
+          {label}
+        </button>
+      ) : (
+        <GhostButton onClick={toggle} title={title} active={!!at}>{label}</GhostButton>
+      )}
       {at && (
         <MenuClose.Provider value={close}>
           <div role="menu" style={{

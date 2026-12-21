@@ -1,6 +1,6 @@
 // Kopfzeile der Workbench-Werkzeuge, 44 px (Handoff §1, KONVENTIONEN §16).
 //
-// Links Logo, Marke und Pfad, rechts Ansichts-Werkzeuge des Tools, Befehlspalette, Anordnung, Zusatzknöpfe des Tools
+// Links Logo, Marke und Pfad, rechts Befehlspalette, Ansichts-Werkzeuge des Tools, Anordnung, Zusatzknöpfe des Tools
 // (z. B. Sprache), Hell/Dunkel und ganz rechts Login. Nichts bricht um. Wird es eng, kürzt der Header
 // stufenweise (gemessen, nicht über feste Breakpoints, weil die Texte je Tool verschieden
 // lang sind):
@@ -50,6 +50,13 @@ export const squareBtn: CSSProperties = {
   borderRadius: 'var(--lt-r-sm)', color: 'var(--lt-fg-2)', cursor: 'pointer',
 }
 
+/** Knopf mit Text für die rechte Gruppe, 28 px hoch wie die Pill (`HeaderButton`, `<Menu header>`). */
+export const headerBtn: CSSProperties = {
+  display: 'inline-flex', alignItems: 'center', gap: 6, height: 28, padding: '0 10px',
+  background: 'var(--lt-bg-1)', border: '1px solid var(--lt-line-1)', borderRadius: 'var(--lt-r-md)',
+  fontSize: 12, color: 'var(--lt-fg-2)', whiteSpace: 'nowrap', flexShrink: 0,
+}
+
 const nowrap: CSSProperties = { whiteSpace: 'nowrap', flexShrink: 0 }
 const slash = <span aria-hidden style={{ ...nowrap, color: 'var(--lt-fg-4)' }}>/</span>
 
@@ -62,7 +69,7 @@ export function AppHeader({
   brandShort?: string
   /** Pfad nach der Marke, z. B. ['Wörterbuchkonsistenzprüfung', 'Bedeutungsnummerierung']. */
   crumbs: (string | null | undefined | false)[]
-  /** Bedienelemente der Ansicht (z. B. Ansichtswahl, Menü „Daten“), vor der Pill. */
+  /** Bedienelemente der Ansicht (z. B. `<Menu header label="Export">`), gleich nach der Pill. */
   tools?: ReactNode
   /** Ohne: keine Pill. */
   onOpenPalette?: () => void
@@ -161,8 +168,6 @@ export function AppHeader({
       <span style={{ flex: ellipsis ? '0 0 0' : '1 0 0' }} />
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexShrink: 0 }}>
-        {tools}
-
         {onOpenPalette && (iconPalette ? (
           <button type="button" onClick={onOpenPalette} title={`${l.palette} (${kc('K')})`}
             aria-label={l.palette} style={squareBtn}>
@@ -182,6 +187,8 @@ export function AppHeader({
           </button>
         ))}
 
+        {tools}
+
         {onArrangement && (
           <div role="group" aria-label={l.arrangement} style={{
             display: 'inline-flex', alignItems: 'center', gap: 1, padding: 2,
@@ -193,7 +200,7 @@ export function AppHeader({
                 <button key={side} type="button" onClick={() => onArrangement(side)}
                   title={l[side]} aria-label={l[side]} aria-pressed={active} style={{
                     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                    width: 22, height: 20, padding: 0, border: 'none', borderRadius: 3, cursor: 'pointer',
+                    width: 22, height: 22, padding: 0, border: 'none', borderRadius: 3, cursor: 'pointer',
                     background: active ? 'var(--lt-bg-0)' : 'transparent',
                     color: active ? 'var(--lt-fg-1)' : 'var(--lt-fg-3)',
                     boxShadow: active ? 'var(--lt-shadow-1)' : 'none',
@@ -226,13 +233,8 @@ export function AppHeader({
 export function HeaderButton({ icon, children, onClick, title }: {
   icon?: Parameters<typeof Icon>[0]['name']; children: ReactNode; onClick?: () => void; title?: string
 }) {
-  const s: CSSProperties = {
-    display: 'inline-flex', alignItems: 'center', gap: 6, height: 28, padding: '0 10px',
-    background: 'var(--lt-bg-1)', border: '1px solid var(--lt-line-1)', borderRadius: 'var(--lt-r-md)',
-    fontSize: 12, color: 'var(--lt-fg-2)', whiteSpace: 'nowrap', flexShrink: 0,
-  }
   const inner = (<>{icon && <Icon name={icon} size={12} style={{ color: 'var(--lt-fg-3)' }} />}{children}</>)
   return onClick
-    ? <button type="button" onClick={onClick} title={title} style={{ ...s, cursor: 'pointer' }}>{inner}</button>
-    : <span title={title} style={s}>{inner}</span>
+    ? <button type="button" onClick={onClick} title={title} style={{ ...headerBtn, cursor: 'pointer' }}>{inner}</button>
+    : <span title={title} style={headerBtn}>{inner}</span>
 }

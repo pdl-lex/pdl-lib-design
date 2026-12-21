@@ -1,7 +1,7 @@
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 // Kopfzeile der Workbench-Werkzeuge, 44 px (Handoff §1, KONVENTIONEN §16).
 //
-// Links Logo, Marke und Pfad, rechts Ansichts-Werkzeuge des Tools, Befehlspalette, Anordnung, Zusatzknöpfe des Tools
+// Links Logo, Marke und Pfad, rechts Befehlspalette, Ansichts-Werkzeuge des Tools, Anordnung, Zusatzknöpfe des Tools
 // (z. B. Sprache), Hell/Dunkel und ganz rechts Login. Nichts bricht um. Wird es eng, kürzt der Header
 // stufenweise (gemessen, nicht über feste Breakpoints, weil die Texte je Tool verschieden
 // lang sind):
@@ -31,6 +31,12 @@ export const squareBtn = {
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, padding: 0,
     width: 28, height: 28, background: 'var(--lt-bg-1)', border: '1px solid var(--lt-line-1)',
     borderRadius: 'var(--lt-r-sm)', color: 'var(--lt-fg-2)', cursor: 'pointer',
+};
+/** Knopf mit Text für die rechte Gruppe, 28 px hoch wie die Pill (`HeaderButton`, `<Menu header>`). */
+export const headerBtn = {
+    display: 'inline-flex', alignItems: 'center', gap: 6, height: 28, padding: '0 10px',
+    background: 'var(--lt-bg-1)', border: '1px solid var(--lt-line-1)', borderRadius: 'var(--lt-r-md)',
+    fontSize: 12, color: 'var(--lt-fg-2)', whiteSpace: 'nowrap', flexShrink: 0,
 };
 const nowrap = { whiteSpace: 'nowrap', flexShrink: 0 };
 const slash = _jsx("span", { "aria-hidden": true, style: { ...nowrap, color: 'var(--lt-fg-4)' }, children: "/" });
@@ -95,19 +101,19 @@ export function AppHeader({ brand = 'LexoTerm Tools', brandShort = 'LT Tools', c
                                             ? { flex: '0 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }
                                             : { flexShrink: 0 }),
                                     }, children: c })] }, i));
-                    })] }), _jsx("span", { style: { flex: ellipsis ? '0 0 0' : '1 0 0' } }), _jsxs("div", { style: { display: 'flex', alignItems: 'center', gap: 14, flexShrink: 0 }, children: [tools, onOpenPalette && (iconPalette ? (_jsx("button", { type: "button", onClick: onOpenPalette, title: `${l.palette} (${kc('K')})`, "aria-label": l.palette, style: squareBtn, children: _jsx(Icon, { name: "search", size: 13 }) })) : (_jsxs("button", { type: "button", onClick: onOpenPalette, title: l.palette, style: {
+                    })] }), _jsx("span", { style: { flex: ellipsis ? '0 0 0' : '1 0 0' } }), _jsxs("div", { style: { display: 'flex', alignItems: 'center', gap: 14, flexShrink: 0 }, children: [onOpenPalette && (iconPalette ? (_jsx("button", { type: "button", onClick: onOpenPalette, title: `${l.palette} (${kc('K')})`, "aria-label": l.palette, style: squareBtn, children: _jsx(Icon, { name: "search", size: 13 }) })) : (_jsxs("button", { type: "button", onClick: onOpenPalette, title: l.palette, style: {
                             display: 'flex', alignItems: 'center', gap: 8, height: 28, padding: '0 10px',
                             minWidth: shortPalette ? undefined : 240, background: 'var(--lt-bg-1)',
                             border: '1px solid var(--lt-line-1)', borderRadius: 'var(--lt-r-md)',
                             color: 'var(--lt-fg-3)', fontSize: 12, cursor: 'pointer', whiteSpace: 'nowrap',
-                        }, children: [_jsx(Icon, { name: "search", size: 12 }), _jsx("span", { children: shortPalette ? l.paletteShort : l.palette }), _jsx("span", { style: { flex: 1 } }), _jsx(Kbd, { children: kc('K') })] }))), onArrangement && (_jsx("div", { role: "group", "aria-label": l.arrangement, style: {
+                        }, children: [_jsx(Icon, { name: "search", size: 12 }), _jsx("span", { children: shortPalette ? l.paletteShort : l.palette }), _jsx("span", { style: { flex: 1 } }), _jsx(Kbd, { children: kc('K') })] }))), tools, onArrangement && (_jsx("div", { role: "group", "aria-label": l.arrangement, style: {
                             display: 'inline-flex', alignItems: 'center', gap: 1, padding: 2,
                             border: '1px solid var(--lt-line-1)', borderRadius: 'var(--lt-r-sm)', background: 'var(--lt-bg-1)',
                         }, children: ['left', 'right', 'bottom'].map((side) => {
                             const active = arrangement === side;
                             return (_jsx("button", { type: "button", onClick: () => onArrangement(side), title: l[side], "aria-label": l[side], "aria-pressed": active, style: {
                                     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                                    width: 22, height: 20, padding: 0, border: 'none', borderRadius: 3, cursor: 'pointer',
+                                    width: 22, height: 22, padding: 0, border: 'none', borderRadius: 3, cursor: 'pointer',
                                     background: active ? 'var(--lt-bg-0)' : 'transparent',
                                     color: active ? 'var(--lt-fg-1)' : 'var(--lt-fg-3)',
                                     boxShadow: active ? 'var(--lt-shadow-1)' : 'none',
@@ -119,13 +125,8 @@ export function AppHeader({ brand = 'LexoTerm Tools', brandShort = 'LT Tools', c
  * oder der Benutzername. Nur Icon: ein `<button>` mit `style={squareBtn}`.
  */
 export function HeaderButton({ icon, children, onClick, title }) {
-    const s = {
-        display: 'inline-flex', alignItems: 'center', gap: 6, height: 28, padding: '0 10px',
-        background: 'var(--lt-bg-1)', border: '1px solid var(--lt-line-1)', borderRadius: 'var(--lt-r-md)',
-        fontSize: 12, color: 'var(--lt-fg-2)', whiteSpace: 'nowrap', flexShrink: 0,
-    };
     const inner = (_jsxs(_Fragment, { children: [icon && _jsx(Icon, { name: icon, size: 12, style: { color: 'var(--lt-fg-3)' } }), children] }));
     return onClick
-        ? _jsx("button", { type: "button", onClick: onClick, title: title, style: { ...s, cursor: 'pointer' }, children: inner })
-        : _jsx("span", { title: title, style: s, children: inner });
+        ? _jsx("button", { type: "button", onClick: onClick, title: title, style: { ...headerBtn, cursor: 'pointer' }, children: inner })
+        : _jsx("span", { title: title, style: headerBtn, children: inner });
 }

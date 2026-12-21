@@ -263,8 +263,8 @@ nicht für die Register (§17).
 
 - **Alle Workbench-Tools nehmen `AppHeader` aus `@pdl-lex/design`** statt eines eigenen Headers
   (seit v0.6.0). 44 px, Aufbau nach Handoff §1: links Logo, Marke („LexoTerm Tools“) und Pfad
-  (Tool / Modul / ggf. Datensatz), rechts eigene Bedienelemente der Ansicht (`tools`),
-  Befehlspalette, Anordnung, weitere Knöpfe (`actions`, z. B. Sprache), Hell/Dunkel und ganz
+  (Tool / Modul / ggf. Datensatz), rechtsbündig die Befehlspalette (immer als erstes
+  Element der Gruppe), eigene Bedienelemente (`tools`), Anordnung, weitere Knöpfe (`actions`, z. B. Sprache), Hell/Dunkel und ganz
   rechts Anmelden/Benutzer (`end`).
 - **Nichts bricht um, die rechte Gruppe ist immer ganz sichtbar.** Reicht der Platz nicht, kürzt
   der Header stufenweise, bis alles passt:
@@ -275,6 +275,8 @@ nicht für die Register (§17).
   5. Befehlspalette nur noch als Lupe
   Gemessen wird am tatsächlichen Inhalt, nicht über feste Breakpoints. Wird das Fenster breiter,
   kommen die vollen Texte zurück. Unter 640 px gilt die Mobil-Ansicht mit eigenem Kopf.
+- **Alle Elemente der rechten Gruppe sind 28 px hoch:** `HeaderButton`, `squareBtn`, Menüs als
+  `<Menu header>` (seit v0.7.1).
 - **Hell/Dunkel** zeigt wie im Prototyp den aktuellen Modus (Sonne = hell), der Tooltip das Ziel.
 - **Was nur für die Arbeitsfläche gilt, steht über der Arbeitsfläche**, nicht in der Kopfzeile:
   Umschalter zwischen Ansichten derselben Daten und die Suche darin (Beispiel: adlorg, Organigramm/

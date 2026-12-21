@@ -3,7 +3,7 @@
 export { Icon, Logo, ICONS, type IconName } from './icons.js'
 export { useIsMobile } from './useIsMobile.js'
 export { IS_MAC, kc } from './platform.js'
-export { AppHeader, HeaderButton, squareBtn, type AppHeaderLabels } from './AppHeader.js'
+export { AppHeader, HeaderButton, headerBtn, squareBtn, type AppHeaderLabels } from './AppHeader.js'
 export {
   CommandPalette, usePaletteHotkey, workbenchCommands,
   type PaletteCommand, type CommandPaletteLabels, type WorkbenchCommandLabels,

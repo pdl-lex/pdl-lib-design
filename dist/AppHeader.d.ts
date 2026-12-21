@@ -16,13 +16,15 @@ export interface AppHeaderLabels {
 }
 /** Quadratischer Knopf mit Rand für die rechte Gruppe (Hell/Dunkel, Abmelden …). */
 export declare const squareBtn: CSSProperties;
+/** Knopf mit Text für die rechte Gruppe, 28 px hoch wie die Pill (`HeaderButton`, `<Menu header>`). */
+export declare const headerBtn: CSSProperties;
 export declare function AppHeader({ brand, brandShort, crumbs, onOpenPalette, tools, arrangement, onArrangement, theme, onToggleTheme, actions, end, labels, gridArea, style, }: {
     /** Marke links neben dem Logo; bei Platzmangel `brandShort`. */
     brand?: string;
     brandShort?: string;
     /** Pfad nach der Marke, z. B. ['Wörterbuchkonsistenzprüfung', 'Bedeutungsnummerierung']. */
     crumbs: (string | null | undefined | false)[];
-    /** Bedienelemente der Ansicht (z. B. Ansichtswahl, Menü „Daten“), vor der Pill. */
+    /** Bedienelemente der Ansicht (z. B. `<Menu header label="Export">`), gleich nach der Pill. */
     tools?: ReactNode;
     /** Ohne: keine Pill. */
     onOpenPalette?: () => void;
