@@ -237,7 +237,7 @@ function FRMList({ rows, q, setQ, selected, setSelected, onGoto }) {
               <div style={{ fontSize: 12.5, color: "var(--lt-fg-2)", lineHeight: 1.4,
                 overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 {isVerweis
-                  ? <span className="lt-serif" style={{ color: "var(--lt-info)", fontStyle: "italic" }}>→ <FrRefLink target={e.verweis} onGoto={onGoto} /></span>
+                  ? <span className="lt-serif" style={{ color: "var(--lt-fg-3)", fontStyle: "italic" }}>→ <FrRefLink target={e.verweis} onGoto={onGoto} /></span>
                   : (e.def || <span style={{ color: "var(--lt-fg-4)" }}>—</span>)}
               </div>
             </button>

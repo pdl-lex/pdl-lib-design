@@ -201,7 +201,8 @@ Jedes Werkzeug hat eine Info-Seite mit demselben Aufbau:
 
 ## 13 · Layout: Navigation und Parameter-Spalte
 
-Gilt für die Werkzeuge mit Workbench-Layout (Header, Rail, Parameter-Spalte, Ergebnis, Statuszeile).
+Gilt für die Werkzeuge mit Workbench-Layout (Header, Rail, Parameter-Spalte, Ergebnis, Statuszeile),
+nicht für die Register (§17).
 
 - **Rail (Navigation, Icon-Menü):** standardmäßig **ausgeklappt und angepinnt** (248 px, mit Beschriftung).
   Der Pin-Knopf (`pin`) im Kopf der Rail löst sie: Dann schrumpft sie auf die Icon-Leiste (56 px) und
@@ -277,3 +278,33 @@ Gilt für die Werkzeuge mit Workbench-Layout (Header, Rail, Parameter-Spalte, Er
 - **Hell/Dunkel** zeigt wie im Prototyp den aktuellen Modus (Sonne = hell), der Tooltip das Ziel.
 - Texte (Platzhalter, Titel der Anordnungs-Chips, Hell/Dunkel) über `labels`, für englische
   Oberflächen übersetzt.
+
+## 17 · Register-Oberflächen
+
+Die Register (`pdl-register-*`) folgen `design_handoff_register/`, nicht dem Workbench-Layout der
+Werkzeuge. Sie sind generierte HTML-Seiten ohne React und binden `@pdl-lex/design` deshalb nicht ein.
+
+**Es gelten auch hier:** §1–§5 (Statuszeile, Version, Icons, Logo, Schriften), §7–§10 (gespeicherte
+Daten, Info-Seite, Farben, Tabellen), §12 (Lizenz), §14 (Schaltflächen und Verweise), §15 (`dev.py`).
+
+**Es gelten nicht:**
+
+- §6 Befehlspalette: Strg+F springt in die Suche.
+- §13 Anheften: Die Spalte zeigt den gewählten Eintrag, keine Parameter, und die Rail hat nur
+  zwei bis drei Einträge. Beide bleiben fest. **Gemerkt** werden aber Theme und Anordnung
+  (`<register>.theme`, `<register>.layout`; bwbhistofinder behält das alte Präfix `bwbmeta`).
+- §16 `AppHeader`: Der Kopf ist eigenes HTML. Die Regel dahinter gilt: Nichts bricht um, der letzte
+  Pfadteil kürzt, die Knöpfe rechts bleiben sichtbar.
+
+**Gemeinsame Quelle** ist `pdl_registerfunktionen.frontend`. Die Generatoren setzen es ein, statt
+es zu kopieren:
+
+- `tokens_css()`: unveränderte Kopie von `css/tokens.css` (geprüft von `check-drift`). Nach einer
+  Änderung hier die Datei dorthin kopieren und die Register neu bauen. Farben nur für ein Register
+  (z. B. Kopf-Marker in Fischer) stehen im Generator hinter den Tokens.
+- `register_css()`: Schaltflächen, Verweise, Kopf- und Statuszeile, schmale Fenster.
+
+**Schmale Fenster** (bis 641 px, darunter die Mobil-Ansicht): Die Detailspalte schrumpft von 400 auf
+260 px. Die Leiste über der Tabelle richtet sich nach der Breite der Liste (Container-Abfrage) und
+geht kontrolliert auf zwei, dann drei Zeilen. Die Tabelle scrollt waagerecht, die flexible Spalte
+behält mindestens 180 px.

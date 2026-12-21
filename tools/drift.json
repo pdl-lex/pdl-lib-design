@@ -127,6 +127,9 @@
       "dev": "dev.py"
     },
     "pdl-registerfunktionen": {
+      "tokens": "pdl_registerfunktionen/frontend/assets/tokens.css",
+      "logo": "pdl_registerfunktionen/frontend/assets/brand/lexoterm_logo.svg",
+      "favicon": "pdl_registerfunktionen/frontend/assets/brand/favicon.ico",
       "dev": "dev.py"
     }
   },

@@ -68,7 +68,7 @@ const FR_VERWEISE = FR_ENTRIES.filter((e) => e.typ === "Verweis").length;
 function FrLemma({ entry, arrow }) {
   return (
     <span className="lt-serif">
-      {arrow && <span style={{ color: "var(--lt-info)", marginRight: 4 }}>→</span>}
+      {arrow && <span style={{ color: "var(--lt-fg-3)", marginRight: 4 }}>→</span>}
       {entry.lemma}
       {entry.sup && <sup style={{ fontSize: "0.7em", fontFamily: "var(--lt-font-serif)" }}>{entry.sup}</sup>}
     </span>
@@ -382,7 +382,7 @@ function FrResultsPane({ selected, setSelected, onGoto }) {
                   <td style={{ ...frTd, fontFamily: "var(--lt-font-mono)", color: "var(--lt-fg-3)", fontSize: 12 }}>{e.wortart || ""}</td>
                   <td style={{ ...frTd, color: "var(--lt-fg-2)", lineHeight: 1.45 }}>
                     {isVerweis ? (
-                      <span className="lt-serif" style={{ color: "var(--lt-info)", fontStyle: "italic" }}>→ <FrRefLink target={e.verweis} onGoto={onGoto} /></span>
+                      <span className="lt-serif" style={{ color: "var(--lt-fg-3)", fontStyle: "italic" }}>→ <FrRefLink target={e.verweis} onGoto={onGoto} /></span>
                     ) : (
                       <span style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={e.def}>
                         {e.def || <span style={{ color: "var(--lt-fg-4)" }}>—</span>}
