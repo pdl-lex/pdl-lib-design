@@ -514,7 +514,7 @@ function FischerRegister() {
           width: 28, height: 28,
           background: "var(--lt-bg-1)", border: "1px solid var(--lt-line-1)",
           borderRadius: "var(--lt-r-sm)", color: "var(--lt-fg-2)", cursor: "pointer"
-        }}><LTIcon name={dark ? "moon" : "sun"} size={13} /></button>
+        }}><LTIcon name={dark ? "sun" : "moon"} size={13} /></button>
       </header>
 
       <FrRail register={register} setRegister={setRegister} />

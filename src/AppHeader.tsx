@@ -214,10 +214,10 @@ export function AppHeader({
 
         {actions}
 
-        {/* Zeigt wie im Prototyp den aktuellen Modus, der Titel das Ziel. */}
+        {/* Symbol und Titel zeigen das Ziel: hell → Mond, dunkel → Sonne (wie in der Befehlspalette). */}
         <button type="button" onClick={onToggleTheme} title={dark ? l.toLight : l.toDark}
           aria-label={dark ? l.toLight : l.toDark} style={squareBtn}>
-          <Icon name={dark ? 'moon' : 'sun'} size={13} />
+          <Icon name={dark ? 'sun' : 'moon'} size={13} />
         </button>
 
         {end}

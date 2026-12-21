@@ -210,6 +210,7 @@ nicht für die Register (§17).
 - **Parameter-Spalte (Konfigurator):** verhält sich genauso. Standard: **ausgeklappt und angepinnt**.
   Pin-Knopf im Spaltenkopf; gelöst schrumpft sie auf eine schmale Leiste mit Titel und klappt beim
   Überfahren als Overlay über dem Ergebnis auf. Bei der Anordnung „unten“ gilt dasselbe in der Höhe.
+- **Keine Einträge ohne Funktion:** „Einstellungen“ steht nur in der Rail, wenn es eine Seite dazu gibt.
 - **Beides geht auch ohne Maus** (seit v0.7.2, macht `PinnablePanel`): Antippen oder Anklicken klappt
   auf, ein Druck außerhalb schließt. Echte Schaltflächen und Verweise in der Icon-Leiste führen beim
   Antippen direkt aus, was sie sollen.
@@ -280,7 +281,9 @@ nicht für die Register (§17).
   kommen die vollen Texte zurück. Unter 640 px gilt die Mobil-Ansicht mit eigenem Kopf.
 - **Alle Elemente der rechten Gruppe sind 28 px hoch:** `HeaderButton`, `squareBtn`, Menüs als
   `<Menu header>` (seit v0.7.1).
-- **Hell/Dunkel** zeigt wie im Prototyp den aktuellen Modus (Sonne = hell), der Tooltip das Ziel.
+- **Hell/Dunkel** zeigt das Ziel, wie der Tooltip und die Befehlspalette: im hellen Modus ein Mond, im
+  dunklen eine Sonne (seit v0.7.3, gilt auch für die Register). Mobile Schalter mit der festen
+  Beschriftung „Dunkler Modus“ tragen immer den Mond.
 - **Was nur für die Arbeitsfläche gilt, steht über der Arbeitsfläche**, nicht in der Kopfzeile:
   Umschalter zwischen Ansichten derselben Daten und die Suche darin (Beispiel: adlorg, Organigramm/
   Netzwerk/Matrix/Stellen).

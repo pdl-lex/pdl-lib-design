@@ -145,7 +145,7 @@ function VariantB() {
           <button onClick={() => setLayout("bottom")} style={iconChip(layout === "bottom")} title="Konfiguration oben (gestapelt)"><LTIcon name="panelT" size={12} /></button>
         </div>
 
-        <button onClick={toggleTheme} style={{ ...iconBtnSquare }} title={dark ? "Heller Modus" : "Dunkler Modus"}><LTIcon name={dark ? "moon" : "sun"} size={13} /></button>
+        <button onClick={toggleTheme} style={{ ...iconBtnSquare }} title={dark ? "Heller Modus" : "Dunkler Modus"}><LTIcon name={dark ? "sun" : "moon"} size={13} /></button>
       </header>
 
       {/* ─── Icon rail ────────────────────────────────────────── */}

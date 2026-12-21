@@ -68,7 +68,7 @@ function FischerRegisterMobile({ initialMenuOpen = false }) {
         />
 
         <MMenuLabel>Darstellung</MMenuLabel>
-        <MMenuToggle icon={dark ? "moon" : "sun"} label="Dunkler Modus" on={dark} onChange={toggleTheme} />
+        <MMenuToggle icon="moon" label="Dunkler Modus" on={dark} onChange={toggleTheme} />
       </MMenu>
     </MPhone>
   );

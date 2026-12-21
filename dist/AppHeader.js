@@ -118,7 +118,7 @@ export function AppHeader({ brand = 'LexoTerm Tools', brandShort = 'LT Tools', c
                                     color: active ? 'var(--lt-fg-1)' : 'var(--lt-fg-3)',
                                     boxShadow: active ? 'var(--lt-shadow-1)' : 'none',
                                 }, children: _jsx(Icon, { name: side === 'left' ? 'panelL' : side === 'right' ? 'panelR' : 'panelT', size: 12 }) }, side));
-                        }) })), actions, _jsx("button", { type: "button", onClick: onToggleTheme, title: dark ? l.toLight : l.toDark, "aria-label": dark ? l.toLight : l.toDark, style: squareBtn, children: _jsx(Icon, { name: dark ? 'moon' : 'sun', size: 13 }) }), end] })] }));
+                        }) })), actions, _jsx("button", { type: "button", onClick: onToggleTheme, title: dark ? l.toLight : l.toDark, "aria-label": dark ? l.toLight : l.toDark, style: squareBtn, children: _jsx(Icon, { name: dark ? 'sun' : 'moon', size: 13 }) }), end] })] }));
 }
 /**
  * Knopf mit Icon und kurzem Text für die rechte Gruppe des Headers, z. B. „Login“

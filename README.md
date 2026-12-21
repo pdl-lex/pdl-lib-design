@@ -70,6 +70,7 @@ import { Icon, Logo, useIsMobile, kc } from '@pdl-lex/design'
 - seit v0.7.1: `<Menu header>` in der Höhe der Kopfzeilen-Knöpfe; Befehlspalette steht in der rechten
   Gruppe des `AppHeader` immer zuerst
 - seit v0.7.2: gelöste `PinnablePanel` öffnen auch per Antippen und schließen bei Druck außerhalb
+- seit v0.7.3: Hell/Dunkel-Knopf im `AppHeader` zeigt das Ziel (hell → Mond, dunkel → Sonne)
 
 Schaltflächen und Verweise: was eine Aktion auslöst, ist ein Button mit Rand und Hintergrund,
 blaue Textlinks nur für Navigation — siehe [KONVENTIONEN.md](KONVENTIONEN.md) §14.
