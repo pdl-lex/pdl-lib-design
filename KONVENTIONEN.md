@@ -276,6 +276,9 @@ nicht für die Register (§17).
   Gemessen wird am tatsächlichen Inhalt, nicht über feste Breakpoints. Wird das Fenster breiter,
   kommen die vollen Texte zurück. Unter 640 px gilt die Mobil-Ansicht mit eigenem Kopf.
 - **Hell/Dunkel** zeigt wie im Prototyp den aktuellen Modus (Sonne = hell), der Tooltip das Ziel.
+- **Was nur für die Arbeitsfläche gilt, steht über der Arbeitsfläche**, nicht in der Kopfzeile:
+  Umschalter zwischen Ansichten derselben Daten und die Suche darin (Beispiel: adlorg, Organigramm/
+  Netzwerk/Matrix/Stellen).
 - Texte (Platzhalter, Titel der Anordnungs-Chips, Hell/Dunkel) über `labels`, für englische
   Oberflächen übersetzt.
 
