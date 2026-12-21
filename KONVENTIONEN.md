@@ -294,8 +294,11 @@ nicht für die Register (§17).
 - **Was nur für die Arbeitsfläche gilt, steht über der Arbeitsfläche**, nicht in der Kopfzeile:
   Umschalter zwischen Ansichten derselben Daten und die Suche darin (Beispiel: adlorg, Organigramm/
   Netzwerk/Matrix/Stellen).
-- **Export der ganzen Ansicht** (Bild, Daten) steht als Menü „Export“ in der Kopfzeile, nicht in einer Leiste
-  unter der Arbeitsfläche, und nur, solange es etwas zu exportieren gibt (adlorg, dictgraph, stopword).
+- **Export: oben die Gesamtdaten, unten das Ergebnis einer Aktion.**
+  - Gesamtdaten (ganzer Graph, ganzes Modell, als Bild oder Daten): Menü „Export“ in der Kopfzeile, nur
+    solange es etwas zu exportieren gibt (adlorg, dictgraph, stopword).
+  - Ergebnis einer bestimmten Aktion der Nutzenden (z. B. die Trefferliste einer Prüfung): Knopf unten
+    beim Ergebnis (dictconsistency, „CSV herunterladen“).
 - Texte (Platzhalter, Titel der Anordnungs-Chips, Hell/Dunkel) über `labels`, für englische
   Oberflächen übersetzt.
 
