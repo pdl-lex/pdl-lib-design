@@ -1,7 +1,8 @@
 // Kopfzeile der Workbench-Werkzeuge, 44 px (Handoff §1, KONVENTIONEN §16).
 //
-// Links Logo, Marke und Pfad, rechts Befehlspalette, Ansichts-Werkzeuge des Tools, Anordnung, Zusatzknöpfe des Tools
-// (z. B. Sprache), Hell/Dunkel und ganz rechts Login. Nichts bricht um. Wird es eng, kürzt der Header
+// Links Logo, Marke und Pfad. Rechts immer in dieser Reihenfolge: Befehlspalette, sonstige
+// Befehle (`tools`), Anordnung, Hell/Dunkel, Sprachwahl (`actions`), Login (`end`).
+// Nichts bricht um. Wird es eng, kürzt der Header
 // stufenweise (gemessen, nicht über feste Breakpoints, weil die Texte je Tool verschieden
 // lang sind):
 //   1. Platzhalter der Befehlspalette → Kurzform („Befehl“)
@@ -69,7 +70,7 @@ export function AppHeader({
   brandShort?: string
   /** Pfad nach der Marke, z. B. ['Wörterbuchkonsistenzprüfung', 'Bedeutungsnummerierung']. */
   crumbs: (string | null | undefined | false)[]
-  /** Bedienelemente der Ansicht (z. B. `<Menu header label="Export">`), gleich nach der Pill. */
+  /** Sonstige Befehle (z. B. `<Menu header label="Export">`), gleich nach der Pill. */
   tools?: ReactNode
   /** Ohne: keine Pill. */
   onOpenPalette?: () => void
@@ -78,9 +79,9 @@ export function AppHeader({
   onArrangement?: (side: PanelSide) => void
   theme: 'light' | 'dark'
   onToggleTheme: () => void
-  /** Weitere Knöpfe des Tools (Sprache, Login …), zwischen Anordnung und Hell/Dunkel. */
+  /** Sprachwahl, zwischen Hell/Dunkel und Login. Andere Befehle gehören in `tools`. */
   actions?: ReactNode
-  /** Ganz rechts, nach Hell/Dunkel: Anmelden bzw. Benutzer und Abmelden. */
+  /** Ganz rechts: Anmelden bzw. Benutzer und Abmelden. */
   end?: ReactNode
   labels?: AppHeaderLabels
   gridArea?: string
@@ -212,13 +213,13 @@ export function AppHeader({
           </div>
         )}
 
-        {actions}
-
         {/* Symbol und Titel zeigen das Ziel: hell → Mond, dunkel → Sonne (wie in der Befehlspalette). */}
         <button type="button" onClick={onToggleTheme} title={dark ? l.toLight : l.toDark}
           aria-label={dark ? l.toLight : l.toDark} style={squareBtn}>
           <Icon name={dark ? 'sun' : 'moon'} size={13} />
         </button>
+
+        {actions}
 
         {end}
       </div>

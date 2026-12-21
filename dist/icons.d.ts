@@ -37,6 +37,7 @@ export declare const ICONS: {
     sparkle: LucideIcon;
     pin: LucideIcon;
     target: LucideIcon;
+    center: LucideIcon;
     panelL: LucideIcon;
     panelR: LucideIcon;
     panelB: LucideIcon;

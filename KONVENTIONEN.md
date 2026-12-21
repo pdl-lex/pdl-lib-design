@@ -60,7 +60,8 @@ Frontend und Backend eines Tools tragen dieselbe Nummer.
   Das sind Inhalte, keine Icons.
 
 Die Prototypen und `src/icons.tsx` verwenden die Namen des Handoffs. Sie zeigen auf diese
-lucide-Icons (weitere stehen in `src/icons.tsx`, z.B. `warn` → `triangle-alert`, `api` → `code-xml`):
+lucide-Icons (weitere stehen in `src/icons.tsx`, z.B. `warn` → `triangle-alert`, `api` → `code-xml`,
+`center` → `square-square` für „Zentrieren/Einpassen“):
 
 | Prototyp | lucide | Prototyp | lucide | Prototyp | lucide |
 |---|---|---|---|---|---|
@@ -267,9 +268,15 @@ nicht für die Register (§17).
 
 - **Alle Workbench-Tools nehmen `AppHeader` aus `@pdl-lex/design`** statt eines eigenen Headers
   (seit v0.6.0). 44 px, Aufbau nach Handoff §1: links Logo, Marke („LexoTerm Tools“) und Pfad
-  (Tool / Modul / ggf. Datensatz), rechtsbündig die Befehlspalette (immer als erstes
-  Element der Gruppe), eigene Bedienelemente (`tools`), Anordnung, weitere Knöpfe (`actions`, z. B. Sprache), Hell/Dunkel und ganz
-  rechts Anmelden/Benutzer (`end`).
+  (Tool / Modul / ggf. Datensatz), rechtsbündig die Bedienelemente.
+- **Feste Reihenfolge der rechten Gruppe** (seit v0.7.4, gilt auch für die Register). Was ein Tool
+  nicht hat, entfällt, die übrige Reihenfolge bleibt:
+  1. Befehlspalette
+  2. sonstige Befehle (`tools`), z. B. „Export“, in den Registern der Korrektur-Modus
+  3. Anordnung
+  4. Hell/Dunkel
+  5. Sprachwahl (`actions`)
+  6. Anmelden bzw. Benutzer und Abmelden (`end`)
 - **Nichts bricht um, die rechte Gruppe ist immer ganz sichtbar.** Reicht der Platz nicht, kürzt
   der Header stufenweise, bis alles passt:
   1. Befehlspalette: „Befehl, Modul…“ → „Befehl“

@@ -24,7 +24,7 @@ export declare function AppHeader({ brand, brandShort, crumbs, onOpenPalette, to
     brandShort?: string;
     /** Pfad nach der Marke, z. B. ['Wörterbuchkonsistenzprüfung', 'Bedeutungsnummerierung']. */
     crumbs: (string | null | undefined | false)[];
-    /** Bedienelemente der Ansicht (z. B. `<Menu header label="Export">`), gleich nach der Pill. */
+    /** Sonstige Befehle (z. B. `<Menu header label="Export">`), gleich nach der Pill. */
     tools?: ReactNode;
     /** Ohne: keine Pill. */
     onOpenPalette?: () => void;
@@ -33,9 +33,9 @@ export declare function AppHeader({ brand, brandShort, crumbs, onOpenPalette, to
     onArrangement?: (side: PanelSide) => void;
     theme: 'light' | 'dark';
     onToggleTheme: () => void;
-    /** Weitere Knöpfe des Tools (Sprache, Login …), zwischen Anordnung und Hell/Dunkel. */
+    /** Sprachwahl, zwischen Hell/Dunkel und Login. Andere Befehle gehören in `tools`. */
     actions?: ReactNode;
-    /** Ganz rechts, nach Hell/Dunkel: Anmelden bzw. Benutzer und Abmelden. */
+    /** Ganz rechts: Anmelden bzw. Benutzer und Abmelden. */
     end?: ReactNode;
     labels?: AppHeaderLabels;
     gridArea?: string;

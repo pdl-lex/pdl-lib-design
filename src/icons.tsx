@@ -10,7 +10,7 @@ import {
   Diamond, Dot, Download, Eye, File, FlaskConical, Folder, Funnel, Grid3x3, House, ImageIcon,
   Info, Languages, Layers, LayoutGrid, List, LogOut, Menu, Moon, Orbit, PanelBottom, PanelLeft,
   PanelRight, PanelTop, Pause, Pin, Play, Plus, RefreshCw, RotateCcw, Search, Settings,
-  ShieldCheck, Shuffle, Sparkle, Sun, Table, Target, Trash2, TrendingUp, TriangleAlert, Type,
+  ShieldCheck, Shuffle, Sparkle, SquareSquare, Sun, Table, Target, Trash2, TrendingUp, TriangleAlert, Type,
   Upload, User, X, Zap,
   type LucideIcon,
 } from 'lucide-react'
@@ -52,6 +52,7 @@ export const ICONS = {
   sparkle: Sparkle,
   pin: Pin,
   target: Target,
+  center: SquareSquare,          // square-square (Ansicht zentrieren/einpassen)
   panelL: PanelLeft,             // panel-left
   panelR: PanelRight,            // panel-right
   panelB: PanelBottom,           // panel-bottom
