@@ -51,6 +51,7 @@ export declare const ICONS: {
     flow: LucideIcon;
     orbit: LucideIcon;
     database: LucideIcon;
+    copy: LucideIcon;
     cloud: LucideIcon;
     brain: LucideIcon;
     api: LucideIcon;

@@ -61,7 +61,7 @@ Frontend und Backend eines Tools tragen dieselbe Nummer.
 
 Die Prototypen und `src/icons.tsx` verwenden die Namen des Handoffs. Sie zeigen auf diese
 lucide-Icons (weitere stehen in `src/icons.tsx`, z.B. `warn` → `triangle-alert`, `api` → `code-xml`,
-`center` → `square-square` für „Zentrieren/Einpassen“):
+`center` → `square-square` für „Zentrieren/Einpassen“, `copy` → `copy`):
 
 | Prototyp | lucide | Prototyp | lucide | Prototyp | lucide |
 |---|---|---|---|---|---|
@@ -139,15 +139,26 @@ lucide-Icons (weitere stehen in `src/icons.tsx`, z.B. `warn` → `triangle-alert
 
 ## 8 · Info-Seite
 
-Jedes Werkzeug hat eine Info-Seite mit demselben Aufbau:
+Jedes Werkzeug hat eine Info-Seite mit demselben Aufbau (Vorlage: sgpredict). Der Inhalt kommt seit
+v0.8.0 aus `InfoPage`; das Tool gibt nur seine eigenen Texte hinein. Die Reihenfolge ist fest:
 
-1. Zweck des Werkzeugs (zwei bis drei Sätze)
-2. Version (aus derselben Quelle wie die Statuszeile)
-3. Lizenz (Code und Daten getrennt): Code und Dokumentation CC BY 4.0, © Wolfgang Huang,
-   Bayerische Akademie der Wissenschaften; Daten mit ihrer eigenen Lizenz
-4. Link zum Quellcode: `https://github.com/pdl-lex/<repo>`
-5. Kontakt
-6. Links zu Impressum und Datenschutz
+1. **Über dieses Werkzeug:** Zweck in zwei bis drei Sätzen, darunter die Version (aus derselben
+   Quelle wie die Statuszeile)
+2. **Eigene Abschnitte** des Werkzeugs, z. B. „Daten & Modelle“, „Methoden“, „Literatur“
+3. **Genutzte Software** mit Link zum Projekt
+4. **Lizenz**, Code und Daten getrennt: Code und Dokumentation CC BY 4.0, © Wolfgang Huang, Bayerische
+   Akademie der Wissenschaften; Daten und Modelle mit ihrer eigenen Lizenz; Link zum Quelltext
+   (`https://github.com/pdl-lex/<repo>`)
+5. **Konzeption & Programmierung** mit Link zum Projekt (<https://pdl.badw.de>), zugleich Kontakt
+6. **Gespeicherte Daten** (§7)
+7. **Impressum und Datenschutz** der BAdW
+
+Titel der Seite und Menüeintrag heißen „Informationen“, die Adresse `/info` (§18). In der
+Parameter-Spalte steht daneben die Karte „Kurzfassung“ (`InfoSummary`). Hinweise zur Bedienung gehören
+in die Einführung; hier stehen sie nur, wenn ein Tool keine hat (adlorg).
+
+Die Register haben dieselben Abschnitte in eigenem HTML; statt „Über dieses Werkzeug“ stehen dort Texte
+zu Quelle und Erkennung, dazu ein Abschnitt „Idee“.
 
 ## 9 · Farben
 
@@ -174,8 +185,9 @@ Jedes Werkzeug hat eine Info-Seite mit demselben Aufbau:
 
 ## 11 · Offen
 
-- **Sprache:** Die Oberflächen sind deutsch. Ob alle Werkzeuge zusätzlich Englisch anbieten
-  (wie `pdl-lt-stopword` über `i18n.ts`), ist noch nicht entschieden.
+- **Sprache:** Zweisprachig sind `pdl-lt-dictgraph` und `pdl-lt-stopword` (`i18n.ts`), die übrigen
+  Oberflächen sind deutsch. Ob alle Englisch anbieten, ist noch nicht entschieden; der Sprachparameter
+  ist überall vorgesehen (§18).
 - **Gemeinsames Paket `@pdl-lex/design`** (seit v0.1.0): Die Tools binden es mit fester Version
   direkt aus GitHub ein, ohne npm-Registry, über das Tag-Archiv
   (`https://github.com/pdl-lex/pdl-lib-design/archive/refs/tags/vX.Y.Z.tar.gz`, nicht `github:…`). Umfang: `tokens.css`, `fonts.css`, `Icon`/`ICONS`/`Logo`,
@@ -211,6 +223,9 @@ nicht für die Register (§17).
 - **Parameter-Spalte (Konfigurator):** verhält sich genauso. Standard: **ausgeklappt und angepinnt**.
   Pin-Knopf im Spaltenkopf; gelöst schrumpft sie auf eine schmale Leiste mit Titel und klappt beim
   Überfahren als Overlay über dem Ergebnis auf. Bei der Anordnung „unten“ gilt dasselbe in der Höhe.
+- **Unten in der Rail** stehen, durch eine Linie abgesetzt und immer in dieser Reihenfolge:
+  **API-Referenz, Informationen, Einstellungen** (`RailFoot`, seit v0.8.0). Was ein Tool nicht hat,
+  entfällt. Mobilmenü und Befehlspalette halten dieselbe Reihenfolge ein.
 - **Keine Einträge ohne Funktion:** „Einstellungen“ steht nur in der Rail, wenn es eine Seite dazu gibt.
 - **Beides geht auch ohne Maus** (seit v0.7.2, macht `PinnablePanel`): Antippen oder Anklicken klappt
   auf, ein Druck außerhalb schließt. Echte Schaltflächen und Verweise in der Icon-Leiste führen beim
@@ -308,7 +323,8 @@ Die Register (`pdl-register-*`) folgen `design_handoff_register/`, nicht dem Wor
 Werkzeuge. Sie sind generierte HTML-Seiten ohne React und binden `@pdl-lex/design` deshalb nicht ein.
 
 **Es gelten auch hier:** §1–§5 (Statuszeile, Version, Icons, Logo, Schriften), §7–§10 (gespeicherte
-Daten, Info-Seite, Farben, Tabellen), §12 (Lizenz), §14 (Schaltflächen und Verweise), §15 (`dev.py`).
+Daten, Info-Seite, Farben, Tabellen), §12 (Lizenz), §14 (Schaltflächen und Verweise), §15 (`dev.py`),
+§18 (Adressen; das Routing steht im Generator, „Informationen“ ganz unten in der Rail).
 
 **Es gelten nicht:**
 
@@ -331,3 +347,33 @@ es zu kopieren:
 260 px. Die Leiste über der Tabelle richtet sich nach der Breite der Liste (Container-Abfrage) und
 geht kontrolliert auf zwei, dann drei Zeilen. Die Tabelle scrollt waagerecht, die flexible Spalte
 behält mindestens 180 px.
+
+## 18 · Adressen und Sprachparameter
+
+- **Was über das Menü erreichbar ist, hat eine eigene Adresse** (`/daten`, `/info` …). Neuladen,
+  Zurück/Vor und Weitergeben des Links führen zur selben Ansicht. `/` leitet auf die Startansicht,
+  unbekannte Pfade ebenso.
+- Pfade sind deutsch, klein, ohne Umlaute und ohne Schrägstrich am Ende. Feste Namen: `/info`
+  (Informationen), `/schnittstelle` (API-Referenz), `/einstellungen`, `/einfuehrung`.
+  **Nicht `/api…`**: Damit beginnen die Adressen des Backends, und der Vite-Proxy fängt alles ab, was so anfängt.
+- **Ansicht ohne Voraussetzung öffnen:** Ein Link darf auch auf eine Ansicht zeigen, die Daten braucht.
+  Sie sagt dann, was fehlt, und führt dorthin, statt leer zu bleiben oder umzuleiten.
+- **`?lang=de|en`** wählt die Sprache und geht vor der gemerkten Einstellung, ohne sie zu ändern.
+  Der Sprachschalter schreibt den Parameter in die Adresse. Werkzeuge ohne Übersetzung werten ihn noch
+  nicht aus, behalten ihn beim Wechsel der Ansicht aber bei. Zustand, der zum Link gehört, steht
+  ebenfalls in der Abfrage (dictgraph: `?graph=<id>`).
+- **Umsetzung:** `useToolRoute(ROUTES, start)` und `useLanguage(…)` aus dem Paket (seit v0.8.0), ohne
+  weitere Bibliothek; vsv mit seinem zustand-Store nimmt `routeFromPath` und `pushRoute`. modelplayground und ocrpipeline (mit Unterseiten) verwenden `react-router-dom`.
+- **Server:** Unbekannte Pfade ohne Dateiendung beantwortet das Backend mit `index.html`, fehlende
+  Dateien und unbekannte API-Pfade weiter mit 404 (`get_response` in `_SpaStaticFiles` bzw.
+  `try_files` im Caddyfile).
+
+## 19 · API-Referenz
+
+- Werkzeuge, deren API von außen genutzt werden kann, haben eine Seite „API-Referenz“
+  (dictconsistency, dictgraph, sgpredict, vsv). Sie zeigt je Endpunkt Methode, Pfad, eine kurze
+  Beschreibung und ein kopierbares `curl`-Beispiel (`Endpoint`, `CodeBlock`).
+- Oben steht ein `Callout` mit Basisadresse, Anmeldung und Fehlerform. In der Parameter-Spalte stehen
+  Eckdaten sowie die Knöpfe zu Swagger UI und OpenAPI-Schema (`ApiSummary`).
+- Die Seite nennt, was man braucht, um das Werkzeug zu benutzen; vollständig ist das OpenAPI-Schema.
+  Wer einen Endpunkt ändert, zieht die Seite nach.

@@ -1,5 +1,5 @@
 import { jsx as _jsx } from "react/jsx-runtime";
-import { ArrowRight, ArrowRightLeft, BookOpen, Brain, ChartBarDecreasing, ChartColumn, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Cloud, CodeXml, Command, Database, Diamond, Dot, Download, Eye, File, FlaskConical, Folder, Funnel, Grid3x3, House, ImageIcon, Info, Languages, Layers, LayoutGrid, List, LogOut, Menu, Moon, Orbit, PanelBottom, PanelLeft, PanelRight, PanelTop, Pause, Pin, Play, Plus, RefreshCw, RotateCcw, Search, Settings, ShieldCheck, Shuffle, Sparkle, SquareSquare, Sun, Table, Target, Trash2, TrendingUp, TriangleAlert, Type, Upload, User, X, Zap, } from 'lucide-react';
+import { ArrowRight, ArrowRightLeft, BookOpen, Brain, ChartBarDecreasing, ChartColumn, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Cloud, CodeXml, Command, Copy, Database, Diamond, Dot, Download, Eye, File, FlaskConical, Folder, Funnel, Grid3x3, House, ImageIcon, Info, Languages, Layers, LayoutGrid, List, LogOut, Menu, Moon, Orbit, PanelBottom, PanelLeft, PanelRight, PanelTop, Pause, Pin, Play, Plus, RefreshCw, RotateCcw, Search, Settings, ShieldCheck, Shuffle, Sparkle, SquareSquare, Sun, Table, Target, Trash2, TrendingUp, TriangleAlert, Type, Upload, User, X, Zap, } from 'lucide-react';
 export const ICONS = {
     search: Search,
     chevron: ChevronRight, // chevron-right
@@ -51,6 +51,7 @@ export const ICONS = {
     flow: Shuffle, // shuffle
     orbit: Orbit,
     database: Database,
+    copy: Copy,
     cloud: Cloud,
     brain: Brain,
     api: CodeXml, // code-xml

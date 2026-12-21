@@ -73,6 +73,9 @@ import { Icon, Logo, useIsMobile, kc } from '@pdl-lex/design'
 - seit v0.7.3: Hell/Dunkel-Knopf im `AppHeader` zeigt das Ziel (hell → Mond, dunkel → Sonne)
 - seit v0.7.4: feste Reihenfolge rechts im `AppHeader`, Sprachwahl (`actions`) steht nach Hell/Dunkel;
   Icon `center` (Ansicht zentrieren)
+- seit v0.8.0: `TextPage` (Rahmen für Textseiten), `InfoPage`/`InfoSummary` (Informationen, KONVENTIONEN §8), `Endpoint`, `CodeBlock`,
+  `ApiSummary` (API-Referenz, §19), `RailFoot` (unterster Block der Navigation, §13), `useToolRoute`
+  und `useLanguage` (Adressen und `?lang=`, §18); Icon `copy`
 
 Schaltflächen und Verweise: was eine Aktion auslöst, ist ein Button mit Rand und Hintergrund,
 blaue Textlinks nur für Navigation — siehe [KONVENTIONEN.md](KONVENTIONEN.md) §14.

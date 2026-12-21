@@ -1,6 +1,6 @@
 {
   "name": "@pdl-lex/design",
-  "version": "0.7.4",
+  "version": "0.8.0",
   "description": "Gemeinsames Designsystem der LexoTerm-Werkzeuge (Tokens, Schriften, Icons, Logo, Komponenten)",
   "license": "CC-BY-4.0",
   "author": "Wolfgang Huang, Bayerische Akademie der Wissenschaften",
