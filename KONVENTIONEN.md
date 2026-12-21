@@ -210,6 +210,9 @@ nicht für die Register (§17).
 - **Parameter-Spalte (Konfigurator):** verhält sich genauso. Standard: **ausgeklappt und angepinnt**.
   Pin-Knopf im Spaltenkopf; gelöst schrumpft sie auf eine schmale Leiste mit Titel und klappt beim
   Überfahren als Overlay über dem Ergebnis auf. Bei der Anordnung „unten“ gilt dasselbe in der Höhe.
+- **Beides geht auch ohne Maus** (seit v0.7.2, macht `PinnablePanel`): Antippen oder Anklicken klappt
+  auf, ein Druck außerhalb schließt. Echte Schaltflächen und Verweise in der Icon-Leiste führen beim
+  Antippen direkt aus, was sie sollen.
 - **Hintergrund der Parameter-Spalte ist `--lt-bg-2`, auch eingeklappt:** `style={{ background:
   'var(--lt-bg-2)' }}` am `PinnablePanel`, nicht erst an den Kindern. Die schmale Leiste setzt sich
   so vom weißen Ergebnis ab.
