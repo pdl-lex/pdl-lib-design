@@ -294,6 +294,8 @@ nicht für die Register (§17).
 - **Was nur für die Arbeitsfläche gilt, steht über der Arbeitsfläche**, nicht in der Kopfzeile:
   Umschalter zwischen Ansichten derselben Daten und die Suche darin (Beispiel: adlorg, Organigramm/
   Netzwerk/Matrix/Stellen).
+- **Export der ganzen Ansicht** (Bild, Daten) steht als Menü „Export“ in der Kopfzeile, nicht in einer Leiste
+  unter der Arbeitsfläche, und nur, solange es etwas zu exportieren gibt (adlorg, dictgraph, stopword).
 - Texte (Platzhalter, Titel der Anordnungs-Chips, Hell/Dunkel) über `labels`, für englische
   Oberflächen übersetzt.
 
