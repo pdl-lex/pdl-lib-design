@@ -9,6 +9,10 @@ export {
   type PaletteCommand, type CommandPaletteLabels, type WorkbenchCommandLabels,
 } from './CommandPalette.js'
 export { StatusBar, StatusItem, StatusDot, type StatusTone } from './StatusBar.js'
+export {
+  MobileWorkbench, MobileParams, MobileAction, MobileFill, MobileCards, MobileMenuRow, MobileMenuLabel, useStackOrder,
+  type MobileNavItem, type MobileNavGroup, type MobileCardField, type MobileLabels, type StackOrder,
+} from './Mobile.js'
 export { PinnablePanel, usePinned, type PanelSide } from './PinnablePanel.js'
 export { Sparkbars, HBar, Progress, Diff, Segmented, Kbd, type SparkDatum, type SegmentedOption } from './widgets.js'
 export {

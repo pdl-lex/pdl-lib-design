@@ -13,7 +13,7 @@ Die Konventionen gehen den Handoffs vor. Wenn sich in einem Tool eine Konvention
 
 | Weitere Ordner | Inhalt |
 |---|---|
-| [`src/`](src/) | Quellcode des Pakets: `Icon`, `ICONS`, `Logo`, `useIsMobile`, `kc()`, `PinnablePanel`, `AppHeader`, `CommandPalette`, `StatusBar`, Komponenten (`ui.tsx`, `widgets.tsx`) |
+| [`src/`](src/) | Quellcode des Pakets: `Icon`, `ICONS`, `Logo`, `useIsMobile`, `kc()`, `PinnablePanel`, `AppHeader`, `CommandPalette`, `StatusBar`, `MobileWorkbench`, Komponenten (`ui.tsx`, `widgets.tsx`) |
 | [`css/`](css/) | `tokens.css` (maßgebliche Fassung), `fonts.css` (erzeugt) |
 | [`dist/`](dist/) | gebautes Paket (`.js`, `.d.ts`), eingecheckt |
 | [`assets/`](assets/) | `lexoterm_logo.svg`, `favicon.ico`: in `public/` jedes Tools |
@@ -76,6 +76,8 @@ import { Icon, Logo, useIsMobile, kc } from '@pdl-lex/design'
 - seit v0.8.0: `TextPage` (Rahmen für Textseiten), `InfoPage`/`InfoSummary` (Informationen, KONVENTIONEN §8), `Endpoint`, `CodeBlock`,
   `ApiSummary` (API-Referenz, §19), `RailFoot` (unterster Block der Navigation, §13), `useToolRoute`
   und `useLanguage` (Adressen und `?lang=`, §18); Icon `copy`
+- seit v0.9.0: Mobil-Ansicht bis 640 px (KONVENTIONEN §20): `MobileWorkbench` (Kopf, Menü, Spalte, Statuszeile),
+  `MobileParams`, `MobileFill`, `MobileCards` (Karten statt Tabelle), `useStackOrder`
 
 Schaltflächen und Verweise: was eine Aktion auslöst, ist ein Button mit Rand und Hintergrund,
 blaue Textlinks nur für Navigation — siehe [KONVENTIONEN.md](KONVENTIONEN.md) §14.

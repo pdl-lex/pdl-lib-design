@@ -22,7 +22,7 @@ sie hierher zurück (Dokument, Prototyp, `assets/`), damit neue Tools vom richti
 - **Gerüst aus dem Paket** (seit v0.7.0): `StatusBar` (32 px, `version`, rechte Gruppe `end`) mit
   `StatusItem` (`tone` = `ok`/`warn`/`err`/`off` für den Punkt, `label` für den gedämpften Schlüssel,
   `shrink` für den Eintrag, der kürzen darf, `onClick` macht ihn zum Knopf). Die Tools liefern nur
-  die Einträge. Die Mobil-Ansicht nimmt dasselbe Gerüst mit `height={34}`.
+  die Einträge. Die Mobil-Ansicht (§20) nimmt dasselbe Gerüst mit `height={34}`.
 
 ## 2 · Versionsnummer
 
@@ -300,7 +300,7 @@ nicht für die Register (§17).
   4. letzte Ebene mit Auslassungspunkten
   5. Befehlspalette nur noch als Lupe
   Gemessen wird am tatsächlichen Inhalt, nicht über feste Breakpoints. Wird das Fenster breiter,
-  kommen die vollen Texte zurück. Unter 640 px gilt die Mobil-Ansicht mit eigenem Kopf.
+  kommen die vollen Texte zurück. Bis 640 px gilt die Mobil-Ansicht mit eigenem Kopf (§20).
 - **Alle Elemente der rechten Gruppe sind 28 px hoch:** `HeaderButton`, `squareBtn`, Menüs als
   `<Menu header>` (seit v0.7.1).
 - **Hell/Dunkel** zeigt das Ziel, wie der Tooltip und die Befehlspalette: im hellen Modus ein Mond, im
@@ -377,3 +377,32 @@ behält mindestens 180 px.
   Eckdaten sowie die Knöpfe zu Swagger UI und OpenAPI-Schema (`ApiSummary`).
 - Die Seite nennt, was man braucht, um das Werkzeug zu benutzen; vollständig ist das OpenAPI-Schema.
   Wer einen Endpunkt ändert, zieht die Seite nach.
+
+## 20 · Mobil-Ansicht
+
+Gilt für die Werkzeuge mit Workbench-Layout, nicht für die Register (§17).
+
+- **Bis 640 px Breite** (`useIsMobile()`) ersetzt `MobileWorkbench` aus dem Paket (seit v0.9.0) Kopfzeile,
+  Rail und Parameter-Spalte. Kein Werkzeug baut Menü, Kopf oder Fußzeile selbst.
+- **Aufbau:** Kopf (52 px) mit Menüknopf, Logo, „Marke / Ansicht“ und höchstens **einer** Hauptaktion.
+  Darunter **eine** scrollende Spalte aus Parametern und Ergebnis, nie nebeneinander. Unten die
+  Statuszeile (34 px) mit den wichtigsten ein bis zwei Angaben und der Version.
+- **Menü** (von links), immer in dieser Reihenfolge: Navigation, abgesetzt API-Referenz, Informationen,
+  Einstellungen (wie in der Rail, §13), Anordnung, Darstellung, Sprache, weitere Aktionen, Konto. Was ein
+  Tool nicht hat, entfällt. Rail und Mobilmenü lesen dieselbe Eintragsliste. Eine Befehlspalette gibt es
+  mobil nicht, deshalb muss alles Wichtige im Menü oder in der Ansicht erreichbar sein.
+- **Anordnung:** „Parameter oben“ oder „Ergebnisse oben“, umschaltbar im Menü, gemerkt in
+  `<tool>.mobileOrder` (`useStackOrder`). Vorgabe „Parameter oben“, wenn erst eine Eingabe ein Ergebnis
+  bringt (dictconsistency, sgpredict, stopword, ocrpipeline); „Ergebnisse oben“, wenn sofort etwas zu
+  sehen ist (adlorg, dictgraph, modelplayground, vsv).
+- **Parameter** stehen in `MobileParams`: gleicher Kopf, gleicher Grund (`--lt-bg-2`) wie die
+  Parameter-Spalte. Es sind dieselben Komponenten wie am Desktop, keine zweite Fassung.
+- **Tabellen werden Karten** (`MobileCards`): ein Datensatz je Karte, Feldname links, Wert rechts,
+  weitere Karten über „Mehr anzeigen“. AG Grid gibt es nur am Desktop (§10). Kleine Tabellen dürfen
+  stattdessen in ihrem Rahmen waagerecht scrollen.
+- **Graphen, Karten, Chat** bekommen mit `MobileFill` eine feste Höhe (Vorgabe 68 % des Bildschirms),
+  damit darunter weitergescrollt werden kann.
+- **Die Seite selbst scrollt nie waagerecht.** Feste Spaltenraster werden einspaltig, Werkzeugleisten
+  brechen um. Prüfen bei 390 px, in jeder Ansicht und mit geladenen Daten.
+- **Hinweistexte nennen keine Seite** („links“, „rechts“), sondern den Namen des Bereichs. Nichts darf
+  nur beim Überfahren mit der Maus erscheinen.
